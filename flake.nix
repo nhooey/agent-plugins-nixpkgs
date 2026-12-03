@@ -1,7 +1,7 @@
 {
   description = "agent-plugins-nixpkgs: Claude Code plugins packaged with Nix, and a nix-darwin module that installs them through managed settings";
 
-  # Two kinds of plugin packages, as in skillspkgs:
+  # Two kinds of plugin packages, as in agent-skills-nixpkgs:
   # 1. VENDORED third-party plugins: upstream ships no Nix package, so pkgs/ builds them from the
   #    `flake = false` *-src inputs below.
   # 2. FIRST-PARTY plugins: a repository that exports its plugin as a flake package of its own
