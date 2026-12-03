@@ -4,7 +4,7 @@ Claude Code plugins packaged with Nix, and a nix-darwin module that installs the
 The plugins' code changes only when this flake's lock does.
 No Claude session or user setting can turn off a managed plugin; a user plugin is installed for you to enable, so `claude --plugin-dir` can override it.
 
-Its sibling for skills is [`skillspkgs`](https://github.com/nhooey/skillspkgs).
+Its sibling for skills is [`agent-skills-nixpkgs`](https://github.com/nhooey/agent-skills-nixpkgs).
 
 ## Packages
 
