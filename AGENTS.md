@@ -11,8 +11,7 @@ Claude Code plugins packaged with Nix, and a nix-darwin module that installs the
 
 ## Managed and user plugins
 
-A plugin someone develops goes in `userPlugins`, never `managedPlugins`: a managed
-`enabledPlugins` entry locks its name, so `claude --plugin-dir` can't load a working copy over it.
+A plugin someone develops goes in `userPlugins`, never `managedPlugins`: a managed `enabledPlugins` entry locks its name, so `claude --plugin-dir` can't load a working copy over it.
 The README's [nix-darwin module](README.md#nix-darwin-module) section has the options and an example.
 
 ## Build and test
