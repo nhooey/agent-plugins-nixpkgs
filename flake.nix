@@ -25,6 +25,13 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    document-skills = {
+      url = "github:nhooey/document-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
 
     # ---- vendored third-party sources ----
     # No rev in the URL: flake.lock pins it. Update with `nix flake update cc-safety-net-src`.
@@ -120,6 +127,12 @@
           projectRootFile = "flake.nix";
           programs.nixfmt.enable = true;
           programs.ruff-format.enable = true;
+          settings.formatter.markdown-sentence-per-line = {
+            command =
+              pkgs.lib.getExe
+                inputs.document-skills.packages.${pkgs.stdenv.hostPlatform.system}.markdown-sentence-per-line;
+            includes = [ "*.md" ];
+          };
         }
       );
       # The `agent-plugins` command-line tool, kept out of `packages`, which lists plugins and
