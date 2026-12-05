@@ -14,6 +14,7 @@ let
   inherit (import ./lib/darwin-activation.nix { inherit self pkgs; }) evalConfig activationText;
 in
 {
+  agent-plugins-nix-reexports = import ./agent-plugins-nix-reexports.nix args;
   vendored-plugins = import ./vendored-plugins.nix args;
   first-party-plugins = import ./first-party-plugins.nix args;
   git-push-force-safely-hooks = import ./git-push-force-safely-hooks.nix args;

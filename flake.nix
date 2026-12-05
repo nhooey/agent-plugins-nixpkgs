@@ -1,5 +1,5 @@
 {
-  description = "agent-plugins-nixpkgs: Claude Code plugins packaged with Nix, and a nix-darwin module that installs them through managed settings";
+  description = "agent-plugins-nixpkgs: AI coding agent plugins packaged with Nix, backed by agent-plugins-nix";
 
   # Two kinds of plugin packages, as in agent-skills-nixpkgs:
   # 1. VENDORED third-party plugins: upstream ships no Nix package, so pkgs/ builds them from the
@@ -29,6 +29,15 @@
       url = "github:nhooey/document-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
+    # Pure Nix plugin builder library and Home Manager / nix-darwin module flake.
+    agent-plugins-nix = {
+      url = "github:nhooey/agent-plugins-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
       };
     };
@@ -140,7 +149,8 @@
       agentPluginsTool = pkgs: pkgs.callPackage ./scripts/agent-plugins.nix { };
     in
     {
-      lib = import ./lib { inherit (nixpkgs) lib; };
+      # Re-exported from agent-plugins-nix for backwards compatibility and convenience.
+      lib = inputs.agent-plugins-nix.lib;
 
       packages = forAllSystems (
         pkgs:
@@ -169,11 +179,9 @@
               shell-hygiene-secrets = rulebook inputs.shell-skills-src "shell-hygiene-secrets";
             };
 
-      darwinModules.default = import ./modules/darwin.nix { inherit self; };
-
-      # For a plugin's own repository: builds its plugin folder as packages.plugin, and adds a
-      # `plugin-build` devshell command when numtide devshell's flake module is imported too.
-      flakeModules.claudePlugin = import ./modules/claude-plugin.nix { inherit self; };
+      darwinModules = inputs.agent-plugins-nix.darwinModules;
+      homeManagerModules = inputs.agent-plugins-nix.homeManagerModules;
+      flakeModules = inputs.agent-plugins-nix.flakeModules;
 
       formatter = forAllSystems (pkgs: treefmt.${pkgs.stdenv.hostPlatform.system}.config.build.wrapper);
 
