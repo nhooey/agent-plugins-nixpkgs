@@ -1,10 +1,10 @@
 # agent-plugins-nixpkgs
 
-Claude Code plugins packaged with Nix, and a nix-darwin module that installs them through Claude Code's managed settings.
+AI coding agent plugins packaged with Nix, backed by [`agent-plugins-nix`](https://github.com/nhooey/agent-plugins-nix) for builders, flake-parts modules, Home Manager and nix-darwin wiring across Claude Code, Antigravity, Codex and OpenCode.
 The plugins' code changes only when this flake's lock does.
 No Claude session or user setting can turn off a managed plugin; a user plugin is installed for you to enable, so `claude --plugin-dir` can override it.
 
-Its sibling for skills is [`agent-skills-nixpkgs`](https://github.com/nhooey/agent-skills-nixpkgs).
+Its sibling for skills is [`agent-skills-nixpkgs`](https://github.com/nhooey/agent-skills-nixpkgs), paired with [`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix) just as this repository pairs with [`agent-plugins-nix`](https://github.com/nhooey/agent-plugins-nix).
 
 ## Packages
 
@@ -179,7 +179,20 @@ A hook left at `remind` enforces nothing, so these, still at `remind`, are liste
 
 These three still read their mode from a line in their skill's preferences file; reading it through `hook_mode` instead is a change in `coding-agent-skills`, whose hooks plugin then needs `mkClaudePlugin` from this flake to carry the helper.
 
-## Library
+## Library and modules
+
+All builders, flake-parts modules, `homeManagerModules.default` and `darwinModules.default` live in [`agent-plugins-nix`](https://github.com/nhooey/agent-plugins-nix) and are re-exported here for backwards compatibility and convenience:
+
+- `lib.mkClaudePlugin`, `lib.mkMarketplace`, `lib.mkSafetyNetHome` (Claude Code)
+- `lib.mkAntigravityPlugin`, `lib.mkAntigravityPluginDir` (Antigravity)
+- `lib.mkCodexPlugin`, `lib.mkCodexMarketplace` (Codex)
+- `lib.mkOpenCodePlugin` (OpenCode)
+- `flakeModules.claudePlugin`, `flakeModules.antigravityPlugin`, `flakeModules.codexPlugin`, `flakeModules.openCodePlugin`
+- `homeManagerModules.default` (`services.agent-plugins.{antigravity,codex,opencode}`)
+- `darwinModules.default` (`services.agent-plugins.*` for Claude Code managed settings and optional per-user `{antigravity,codex,opencode}`)
+
+See [`agent-plugins-nix`](https://github.com/nhooey/agent-plugins-nix) for full builder and module documentation.
+Claude Code builder details:
 
 - `lib.mkClaudePlugin pkgs { src, include ? null, excludeSkills ? [ ], postPatch ? "" }`: copies a plugin directory into the store, removes the `skills/` directories named in `excludeSkills`, adds the hook-mode helper as `lib/hook-mode.sh` with a pinned `jq` (a plugin that already has that file fails the build), runs `postPatch`, and reads its name and version from `.claude-plugin/plugin.json`.
   The result is overridable with `.override`.
@@ -224,6 +237,7 @@ Its tool, `agent-plugins`, takes the command tokens `build`, `check`, `fmt`, `li
 
 `agent-plugins check`, or `nix flake check`, runs the checks in `tests/`, one file per concern, with shared shell in `tests/lib/helpers.sh`:
 
+- `agent-plugins-nix-reexports`: every `lib` builder, `flakeModules` entry, `homeManagerModules.default` and `darwinModules.default` from `agent-plugins-nix` is re-exported here.
 - `vendored-plugins`: each plugin's name, version and derivation name come from its manifest, Safety Net's hook runs the pinned node, and `excludeSkills` removes exactly the skill it names.
 - `first-party-plugins`: each passed-through hooks plugin is named by its manifest, and holds every script its `hooks.json` runs; `agentree-statusline`, `claffeinate`, `terminal-width` and `nix-devshell-cached-exports` are named by their manifests, hold only the paths their `include` lists, and hold every module their `hooks.json` registers and every script it runs; `claffeinate`'s scripts put the pinned `jq` on their PATH, and `nix-devshell-cached-exports`' hooks run the pinned command with none on PATH.
 - `exclude-skills-unknown-name`: naming a skill the plugin lacks fails the build.

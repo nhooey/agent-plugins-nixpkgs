@@ -14,7 +14,7 @@ in
 pkgs.runCommand "check-exclude-skills-unknown-name" { } ''
   source ${helpers}
   test "$(cat ${failed}/testBuildFailure.exit)" != 0 || fail "build with an unknown skill succeeded"
-  grep -q 'skills/no-such-skill' ${failed}/testBuildFailure.log \
+  grep -q "skill 'no-such-skill' not found under skills/" ${failed}/testBuildFailure.log \
     || fail "build failed for another reason: $(cat ${failed}/testBuildFailure.log)"
   touch $out
 ''
