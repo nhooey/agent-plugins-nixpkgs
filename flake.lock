@@ -291,11 +291,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796492951,
-        "narHash": "sha256-dgeeZT076T6PdqlF4BsZz54+dHTNQiuEfOcqntcJ5mo=",
+        "lastModified": 1796502110,
+        "narHash": "sha256-dAbYO52XgB/iucibqtYV0lg1ApRqvRiFAYUXstYSP/E=",
         "owner": "nhooey",
         "repo": "agentelegraph",
-        "rev": "1f0cdbd48ffb670aa627e163d213b10a9c807589",
+        "rev": "573072595f8786b7df5d8cbad6935f2b738e4253",
         "type": "github"
       },
       "original": {
