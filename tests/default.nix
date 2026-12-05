@@ -17,6 +17,7 @@ in
   agent-plugins-nix-reexports = import ./agent-plugins-nix-reexports.nix args;
   vendored-plugins = import ./vendored-plugins.nix args;
   first-party-plugins = import ./first-party-plugins.nix args;
+  agentelegraph-plugins = import ./agentelegraph-plugins.nix args;
   git-push-force-safely-hooks = import ./git-push-force-safely-hooks.nix args;
   exclude-skills-unknown-name = import ./exclude-skills-unknown-name.nix args;
   mk-claude-plugin-include = import ./mk-claude-plugin-include.nix args;

@@ -80,6 +80,17 @@
         agent-plugins-nixpkgs.follows = "";
       };
     };
+    # Local Streamable HTTP MCP broker for peer-to-peer messaging across agent sessions,
+    # exporting Claude Code, Antigravity, Codex, and OpenCode plugins via agent-plugins-nix.
+    agentelegraph = {
+      url = "github:nhooey/agentelegraph";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-plugins-nix.follows = "agent-plugins-nix";
+      };
+    };
     # The agent tree status line's mod, built in pkgs/ from its plugin/ folder with
     # lib.mkClaudePlugin, for the passthru the module reads. A plain source: its flake's
     # dev-shell inputs aren't needed here.

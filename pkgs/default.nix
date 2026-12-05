@@ -62,11 +62,21 @@ in
     git-push-force-safely-hooks = inputs.git-skills.packages.${system}.git-push-force-safely-hooks;
   }
 )
-# First-party plugins with code of their own: coding-agent-kanban-turns is its repository's
-# `plugin` package, and the rest are built here.
+# First-party plugins with code of their own: coding-agent-kanban-turns and agentelegraph are
+# passed through from their repositories' flakes, and the rest are built here.
+// (
+  let
+    inherit (pkgs.stdenv.hostPlatform) system;
+  in
+  {
+    coding-agent-kanban-turns = inputs.coding-agent-kanban-turns.packages.${system}.plugin;
+    agentelegraph = inputs.agentelegraph.packages.${system}.plugin;
+    agentelegraph-antigravity = inputs.agentelegraph.packages.${system}.antigravity-plugin;
+    agentelegraph-codex = inputs.agentelegraph.packages.${system}.codex-plugin;
+    agentelegraph-opencode = inputs.agentelegraph.packages.${system}.opencode-plugin;
+  }
+)
 // {
-  coding-agent-kanban-turns =
-    inputs.coding-agent-kanban-turns.packages.${pkgs.stdenv.hostPlatform.system}.plugin;
 
   # The agent tree status line: the session and its subagents as a live tree above the prompt.
   # Built here from its repository's plugin/ folder, whose own `plugin` package lacks the
