@@ -62,22 +62,31 @@
     # git-skills' rulebook still comes from git-skills-src below, at its own pin.
     coding-agent-skills = {
       url = "github:nhooey/coding-agent-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-plugins-nix.follows = "agent-plugins-nix";
+      };
     };
     git-skills = {
       url = "github:nhooey/git-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-plugins-nix.follows = "agent-plugins-nix";
+      };
     };
-    # The kanban turn responses' mod, as its `plugin` package, which it builds with this flake's
-    # flakeModules.claudePlugin. Its agent-plugins-nixpkgs input follows this flake (`""`), so
-    # the lock doesn't hold another copy of this repository, with all its inputs, inside it.
+    # The kanban turn responses' mod, as its `plugin` package, which it builds with
+    # agent-plugins-nix's flakeModules.claudePlugin.
     coding-agent-kanban-turns = {
       url = "github:nhooey/coding-agent-kanban-turns";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-plugins-nixpkgs.follows = "";
+        agent-plugins-nix.follows = "agent-plugins-nix";
       };
     };
     # Local Streamable HTTP MCP broker for peer-to-peer messaging across agent sessions,
