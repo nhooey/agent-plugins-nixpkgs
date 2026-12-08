@@ -39,6 +39,7 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.inputs.document-skills.follows = "document-skills";
       };
     };
 
@@ -59,7 +60,6 @@
     # ---- first-party plugin repositories ----
     # On their default branches. Flakes for their `hooks-plugin` or `plugin` packages (packages
     # below), except the *-src ones, plain sources pkgs/ builds with mkClaudePlugin.
-    # git-skills' rulebook still comes from git-skills-src below, at its own pin.
     coding-agent-skills = {
       url = "github:nhooey/coding-agent-skills";
       inputs = {
@@ -67,6 +67,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
+        document-skills.follows = "document-skills";
       };
     };
     git-skills = {
@@ -76,6 +77,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
+        document-skills.follows = "document-skills";
       };
     };
     # The kanban turn responses' mod, as its `plugin` package, which it builds with
@@ -98,6 +100,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
+        agent-skills-nix.inputs.document-skills.follows = "document-skills";
       };
     };
     # The agent tree status line's mod, built in pkgs/ from its plugin/ folder with
@@ -121,13 +124,9 @@
       flake = false;
     };
 
-    # CC Safety Net rulebooks published in first-party skill repos (safetyNetRulebooks below).
-    # Taken as plain sources: only the rulebook files are read, not the repos' flakes.
-    git-skills-src = {
-      url = "github:nhooey/git-skills";
-      flake = false;
-    };
-    # Each on the repository's default branch.
+    # CC Safety Net rulebooks published in shell-skills (safetyNetRulebooks below).
+    # Taken as a plain source on its default branch: only the rulebook files are read,
+    # not the repo's flake.
     shell-skills-src = {
       url = "github:nhooey/shell-skills";
       flake = false;
@@ -188,8 +187,8 @@
           rulebook = src: name: nixpkgs.lib.importJSON (path src name);
         in
         {
-          git-avoid-sweeping-operations = rulebook inputs.git-skills-src "git-avoid-sweeping-operations";
-          git-avoid-sweeping-operations-with-exclusions = rulebook inputs.git-skills-src "git-avoid-sweeping-operations-with-exclusions";
+          git-avoid-sweeping-operations = rulebook inputs.git-skills "git-avoid-sweeping-operations";
+          git-avoid-sweeping-operations-with-exclusions = rulebook inputs.git-skills "git-avoid-sweeping-operations-with-exclusions";
           shell-hygiene = rulebook inputs.shell-skills-src "shell-hygiene";
         }
         //
