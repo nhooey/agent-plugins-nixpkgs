@@ -93,10 +93,11 @@
     };
     # Local Streamable HTTP MCP broker for peer-to-peer messaging across agent sessions,
     # exporting Claude Code, Antigravity, Codex, and OpenCode plugins via agent-plugins-nix.
+    # Keeps its own nixpkgs (no nixpkgs.follows) so Crane's agentelegraph-deps derivation
+    # stays cache-aligned with upstream agentelegraph builds across independent nixpkgs bumps.
     agentelegraph = {
       url = "github:nhooey/agentelegraph";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";

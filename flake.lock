@@ -258,9 +258,7 @@
         "flake-parts": [
           "flake-parts"
         ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": "nixpkgs",
         "systems": "systems_4",
         "treefmt-nix": [
           "treefmt-nix"
@@ -1063,6 +1061,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agent-plugins-nix": "agent-plugins-nix",
@@ -1078,7 +1092,7 @@
         "flake-parts": "flake-parts_7",
         "git-skills": "git-skills",
         "nix-devshell-cached-exports-src": "nix-devshell-cached-exports-src",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "shell-skills-src": "shell-skills-src",
         "superpowers-src": "superpowers-src",
         "trailofbits-skills-src": "trailofbits-skills-src",
