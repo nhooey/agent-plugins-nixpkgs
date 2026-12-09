@@ -45,8 +45,7 @@ in
       "spec-to-code-compliance"
     ]
 )
-# First-party hooks-only plugins, each the `hooks-plugin` package of its skill repository: its
-# hooks.json runs scripts copied in from the skills that document and test them.
+# First-party hooks-only plugins, each the `hooks-plugin` package of its repository.
 // (
   let
     inherit (pkgs.stdenv.hostPlatform) system;
@@ -54,6 +53,7 @@ in
   {
     coding-agent-skills-hooks = inputs.coding-agent-skills.packages.${system}.hooks-plugin;
     git-skills-hooks = inputs.git-skills.packages.${system}.hooks-plugin;
+    git-worktree-manager-hooks = inputs.git-worktree-manager.packages.${system}.hooks-plugin;
 
     # Not a plugin: git-skills' folder for a global `core.hooksPath`, passed through so a
     # configuration that takes this flake can name it. Its `pre-push` refuses rewriting a

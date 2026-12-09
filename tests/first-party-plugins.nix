@@ -27,6 +27,10 @@ let
       drv = p.git-skills-hooks;
       name = "git-skills-hooks";
     }
+    {
+      drv = p.git-worktree-manager-hooks;
+      name = "git-worktree-manager-hooks";
+    }
   ];
   # Each with the top-level paths its `include` lists and the hook-mode helper's lib/, and the
   # files its code reads at run time rather than naming them in hooks.json.
