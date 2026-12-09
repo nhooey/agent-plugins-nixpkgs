@@ -5,8 +5,9 @@
   # 1. VENDORED third-party plugins: upstream ships no Nix package, so pkgs/ builds them from the
   #    `flake = false` *-src inputs below.
   # 2. FIRST-PARTY plugins: a repository that exports its plugin as a flake package of its own
-  #    is taken as an input and passed through: coding-agent-skills and git-skills, each as its
-  #    `hooks-plugin` package, and coding-agent-kanban-turns as its `plugin` package.
+  #    is taken as an input and passed through: coding-agent-skills, git-skills and
+  #    git-worktree-manager, each as its `hooks-plugin` package, and coding-agent-kanban-turns
+  #    as its `plugin` package.
   #    agentree-statusline, claffeinate, terminal-width and nix-devshell-cached-exports are the
   #    exception: their flakes export no plugin package with the passthru the module reads, so
   #    pkgs/ builds them from `flake = false` *-src inputs, as it does the vendored plugins.
@@ -78,6 +79,14 @@
         treefmt-nix.follows = "treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
         document-skills.follows = "document-skills";
+      };
+    };
+    git-worktree-manager = {
+      url = "github:nhooey/git-worktree-manager";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
       };
     };
     # The kanban turn responses' mod, as its `plugin` package, which it builds with
