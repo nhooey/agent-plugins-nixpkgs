@@ -149,18 +149,14 @@ in
         "hooks"
       ];
       postPatch = ''
-        for hook in hooks/{session-start,subagent-start,pre-tool-use}.sh; do
-          substituteInPlace $hook --replace-fail \
-            'command -v nix-devshell-cached-exports ' 'command -v ${exe} '
-        done
-        for hook in hooks/{subagent-start,pre-tool-use}.sh; do
-          substituteInPlace $hook --replace-fail \
-            'key=$(nix-devshell-cached-exports ' 'key=$(${exe} '
-        done
+        substituteInPlace hooks/common.sh \
+          --replace-fail 'command -v nix-devshell-cached-exports ' 'command -v ${exe} ' \
+          --replace-fail 'key=$(nix-devshell-cached-exports ' 'key=$(${exe} ' \
+          --replace-fail '(nix-devshell-cached-exports ' '(${exe} '
         substituteInPlace hooks/session-start.sh \
-          --replace-fail 'if nix-devshell-cached-exports ' 'if ${exe} ' \
-          --replace-fail '"$(nix-devshell-cached-exports' '"$(${exe}' \
-          --replace-fail '(nix-devshell-cached-exports </dev/null' '(${exe} </dev/null'
+          --replace-fail 'help_text=$(nix-devshell-cached-exports ' 'help_text=$(${exe} ' \
+          --replace-fail 'command -v nix-devshell-cached-exports ' 'command -v ${exe} ' \
+          --replace-fail '"$(nix-devshell-cached-exports' '"$(${exe}'
       '';
     };
 }

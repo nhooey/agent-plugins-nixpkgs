@@ -199,7 +199,8 @@ pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; }
       || fail "nix-devshell-cached-exports' $hook hook gave no context without the command on PATH"
   done
   run_hook session-start || fail "nix-devshell-cached-exports' session-start hook failed"
-  test "$(grep -cF 'command -v ${ndceExe} ' env-file)" = 2 \
+  test "$(grep -cF 'command -v ${ndceExe} ' env-file)" -ge 1 \
+    && grep -qF '"$(${ndceExe} ' env-file \
     || fail "session-start's CLAUDE_ENV_FILE lines don't name the pinned command: $(cat env-file)"
 
   touch $out
