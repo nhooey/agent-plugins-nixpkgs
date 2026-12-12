@@ -5,6 +5,7 @@
   pkgs,
   mkShell,
   agent-plugins,
+  extraPackages ? [ ],
 }:
 mkShell {
   name = "agent-plugins-nixpkgs";
@@ -12,7 +13,7 @@ mkShell {
     {bold}{14}🚀 Entering agent-plugins-nixpkgs dev shell{reset}
     Run {bold}menu{reset} to list available commands.
   '';
-  packages = [ pkgs.nixfmt ];
+  packages = [ pkgs.nixfmt ] ++ extraPackages;
   commands = [
     # flake
     {
