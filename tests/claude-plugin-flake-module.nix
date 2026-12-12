@@ -5,6 +5,7 @@
 {
   self,
   pkgs,
+  devshell,
   helpers,
 }:
 let
@@ -35,7 +36,7 @@ let
     enable = true;
     inherit src;
   };
-  withDevshell = consumer [ self.inputs.devshell.flakeModule ] {
+  withDevshell = consumer [ devshell.flakeModule ] {
     enable = true;
     inherit src;
     packageName = "my-plugin";

@@ -13,25 +13,9 @@
   #    pkgs/ builds them from `flake = false` *-src inputs, as it does the vendored plugins.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # Only for the checks that evaluate flakeModules.claudePlugin in a consumer flake.
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
-    };
-    devshell = {
-      url = "github:numtide/devshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    document-skills = {
-      url = "github:nhooey/document-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
     };
     # Pure Nix plugin builder library and Home Manager / nix-darwin module flake.
     agent-plugins-nix = {
@@ -39,8 +23,6 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-        agent-skills-nix.inputs.document-skills.follows = "document-skills";
       };
     };
 
@@ -66,9 +48,7 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
-        document-skills.follows = "document-skills";
       };
     };
     git-skills = {
@@ -76,9 +56,7 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
-        document-skills.follows = "document-skills";
       };
     };
     git-worktree-manager = {
@@ -86,7 +64,6 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
       };
     };
     # The kanban turn responses' mod, as its `plugin` package, which it builds with
@@ -96,7 +73,6 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
       };
     };
@@ -108,9 +84,7 @@
       url = "github:nhooey/agentelegraph";
       inputs = {
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
-        agent-skills-nix.inputs.document-skills.follows = "document-skills";
       };
     };
     # The agent tree status line's mod, built in pkgs/ from its plugin/ folder with
@@ -147,94 +121,74 @@
     {
       self,
       nixpkgs,
-      devshell,
-      treefmt-nix,
+      flake-parts,
       ...
     }@inputs:
-    let
+    flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "aarch64-darwin"
         "x86_64-darwin"
         "aarch64-linux"
         "x86_64-linux"
       ];
-      forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
-      treefmt = forAllSystems (
-        pkgs:
-        treefmt-nix.lib.evalModule pkgs {
-          projectRootFile = "flake.nix";
-          programs.nixfmt.enable = true;
-          programs.ruff-format.enable = true;
-          settings.formatter.markdown-sentence-per-line = {
-            command =
-              pkgs.lib.getExe
-                inputs.document-skills.packages.${pkgs.stdenv.hostPlatform.system}.markdown-sentence-per-line;
-            includes = [ "*.md" ];
-          };
-        }
-      );
-      # The `agent-plugins` command-line tool, kept out of `packages`, which lists plugins and
-      # git-skills' git hooks folder.
-      agentPluginsTool = pkgs: pkgs.callPackage ./scripts/agent-plugins.nix { };
-    in
-    {
-      # Re-exported from agent-plugins-nix for backwards compatibility and convenience.
-      lib = inputs.agent-plugins-nix.lib;
 
-      packages = forAllSystems (
-        pkgs:
-        import ./pkgs {
-          inherit pkgs inputs;
-          pluginLib = self.lib;
-        }
-      );
+      # Partition development-only outputs (`checks`, `devShells`, `formatter`) into `./dev`,
+      # keeping `devshell`, `treefmt-nix`, `document-skills`, and `declarative-plans` out of the
+      # root `flake.lock` for downstream consumers.
+      imports = [
+        inputs.flake-parts.flakeModules.partitions
+      ];
 
-      # CC Safety Net rulebooks as attribute sets, for services.agent-plugins.ccSafetyNet.rulebooks.
-      # shell-hygiene-secrets is exported once the pinned shell-skills-src has it.
-      safetyNetRulebooks =
-        let
-          path = src: name: "${src}/.cc-safety-net/rules/${name}/rulebook.json";
-          rulebook = src: name: nixpkgs.lib.importJSON (path src name);
-        in
-        {
-          git-avoid-sweeping-operations = rulebook inputs.git-skills "git-avoid-sweeping-operations";
-          git-avoid-sweeping-operations-with-exclusions = rulebook inputs.git-skills "git-avoid-sweeping-operations-with-exclusions";
-          shell-hygiene = rulebook inputs.shell-skills-src "shell-hygiene";
-        }
-        //
-          nixpkgs.lib.optionalAttrs
-            (builtins.pathExists (path inputs.shell-skills-src "shell-hygiene-secrets"))
-            {
-              shell-hygiene-secrets = rulebook inputs.shell-skills-src "shell-hygiene-secrets";
-            };
+      partitionedAttrs = {
+        checks = "dev";
+        devShells = "dev";
+        formatter = "dev";
+      };
 
-      darwinModules = inputs.agent-plugins-nix.darwinModules;
-      homeManagerModules = inputs.agent-plugins-nix.homeManagerModules;
-      flakeModules = inputs.agent-plugins-nix.flakeModules;
-
-      formatter = forAllSystems (pkgs: treefmt.${pkgs.stdenv.hostPlatform.system}.config.build.wrapper);
-
-      # The dev shell: `menu` lists its commands, and entering it installs the agent skills
-      # (see devshell.nix).
-      devShells = forAllSystems (pkgs: {
-        default = import ./devshell.nix {
-          inherit pkgs;
-          mkShell = devshell.legacyPackages.${pkgs.stdenv.hostPlatform.system}.mkShell;
-          agent-plugins = agentPluginsTool pkgs;
+      partitions.dev = {
+        extraInputsFlake = ./dev;
+        module = {
+          imports = [
+            ./dev/flake-module.nix
+          ];
         };
-      });
+      };
 
-      # Behaviour checks live in tests/, one file per concern; formatting is checked here.
-      checks = forAllSystems (
-        pkgs:
-        import ./tests {
-          inherit self pkgs;
-          agent-plugins = agentPluginsTool pkgs;
-        }
-        // {
-          # `nix fmt` would change no file.
-          formatting = treefmt.${pkgs.stdenv.hostPlatform.system}.config.build.check self;
-        }
-      );
+      flake = {
+        # Re-exported from agent-plugins-nix for backwards compatibility and convenience.
+        lib = inputs.agent-plugins-nix.lib;
+
+        # CC Safety Net rulebooks as attribute sets, for services.agent-plugins.ccSafetyNet.rulebooks.
+        # shell-hygiene-secrets is exported once the pinned shell-skills-src has it.
+        safetyNetRulebooks =
+          let
+            path = src: name: "${src}/.cc-safety-net/rules/${name}/rulebook.json";
+            rulebook = src: name: nixpkgs.lib.importJSON (path src name);
+          in
+          {
+            git-avoid-sweeping-operations = rulebook inputs.git-skills "git-avoid-sweeping-operations";
+            git-avoid-sweeping-operations-with-exclusions = rulebook inputs.git-skills "git-avoid-sweeping-operations-with-exclusions";
+            shell-hygiene = rulebook inputs.shell-skills-src "shell-hygiene";
+          }
+          //
+            nixpkgs.lib.optionalAttrs
+              (builtins.pathExists (path inputs.shell-skills-src "shell-hygiene-secrets"))
+              {
+                shell-hygiene-secrets = rulebook inputs.shell-skills-src "shell-hygiene-secrets";
+              };
+
+        darwinModules = inputs.agent-plugins-nix.darwinModules;
+        homeManagerModules = inputs.agent-plugins-nix.homeManagerModules;
+        flakeModules = inputs.agent-plugins-nix.flakeModules;
+      };
+
+      perSystem =
+        { pkgs, ... }:
+        {
+          packages = import ./pkgs {
+            inherit pkgs inputs;
+            pluginLib = self.lib;
+          };
+        };
     };
 }
