@@ -6,7 +6,7 @@ AI coding agent plugins packaged with Nix, backed by [`agent-plugins-nix`](https
 - `pkgs/` builds the vendored third-party plugins, and `agentree-statusline`, `claffeinate`, `terminal-width` and `nix-devshell-cached-exports`, from the `flake = false` `*-src` inputs, and passes the other first-party plugins through from their repositories' flakes.
 - `lib`, `flakeModules` (`claudePlugin`, `antigravityPlugin`, `codexPlugin`, `openCodePlugin`), `homeManagerModules.default` and `darwinModules.default` are re-exported from [`agent-plugins-nix`](https://github.com/nhooey/agent-plugins-nix).
 - `skills-devshell/` is the sub-flake whose skills `nix develop` installs in `.agents/skills/`: agent-skills-nixpkgs' `skill-packaging` combination, with no additions.
-- `devshell.nix` is the dev shell; `scripts/agent_plugins.py` is its `agent-plugins` tool.
+- `dev/flake-module.nix` defines the dev shell; `scripts/agent_plugins.py` is its `agent-plugins` tool.
 
 ## Managed and user plugins
 
