@@ -13,6 +13,7 @@
   #    pkgs/ builds them from `flake = false` *-src inputs, as it does the vendored plugins.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    systems.url = "github:nix-systems/default";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -22,7 +23,21 @@
       url = "github:nhooey/agent-plugins-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        agent-skills-nix.inputs = {
+          nixpkgs.follows = "nixpkgs";
+          systems.follows = "systems";
+          flake-parts.follows = "flake-parts";
+          treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
+          document-skills.inputs = {
+            nixpkgs.follows = "nixpkgs";
+            systems.follows = "systems";
+            flake-parts.follows = "flake-parts";
+            treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
+            agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
+          };
+        };
       };
     };
 
@@ -47,23 +62,43 @@
       url = "github:nhooey/coding-agent-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
+        agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
+        document-skills.follows = "agent-plugins-nix/agent-skills-nix/document-skills";
       };
     };
     git-skills = {
       url = "github:nhooey/git-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
+        agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
+        document-skills.follows = "agent-plugins-nix/agent-skills-nix/document-skills";
+        git-worktree-manager.follows = "git-worktree-manager";
+        git-marshal.inputs = {
+          systems.follows = "systems";
+          flake-parts.follows = "flake-parts";
+          treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
+          agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
+        };
       };
     };
+    # Keeps its own nixpkgs and crane pins (no nixpkgs.follows or crane.follows) so Crane's
+    # buildDepsOnly derivation stays cache-aligned with upstream builds across independent
+    # nixpkgs bumps.
     git-worktree-manager = {
       url = "github:nhooey/git-worktree-manager";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
+        agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
       };
     };
     # Local Streamable HTTP MCP broker for peer-to-peer messaging across agent sessions,
@@ -73,8 +108,11 @@
     agentelegraph = {
       url = "github:nhooey/agentelegraph";
       inputs = {
+        systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
+        agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
       };
     };
     # The agent tree status line's mod, built in pkgs/ from its plugin/ folder with
