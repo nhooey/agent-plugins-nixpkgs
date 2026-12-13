@@ -28,7 +28,6 @@ let
     "check-guard"
     "scratchpad-guard"
     "browser-check"
-    "reply-lint"
   ];
   badValue = pkgs.writeText "hook-modes.json" (builtins.toJSON { check-guard = "block"; });
   # Plugins mkClaudePlugin builds in this flake; the other first-party ones are built in their own.

@@ -38,17 +38,16 @@ These come through so far: the three `*-hooks` plugins are hooks-only, and the o
 
 | Package                     | Plugin                                                                                                                                                                                                                                                                                                                  |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `coding-agent-skills-hooks` | The `hooks-plugin` package of [`coding-agent-skills`](https://github.com/nhooey/coding-agent-skills): `session-build-limits.sh` at SessionStart, the scratchpad guard before Bash, Write and Edit and at SubagentStart, the memory-write reminder, the plans check, the browser check, and the reply lint at Stop. |
+| `coding-agent-skills-hooks` | The `hooks-plugin` package of [`coding-agent-skills`](https://github.com/nhooey/coding-agent-skills): `session-build-limits.sh` at SessionStart, the scratchpad guard before Bash, Write and Edit and at SubagentStart, the memory-write reminder, the plans check, and the browser check. |
 | `git-skills-hooks`          | The `hooks-plugin` package of [`git-skills`](https://github.com/nhooey/git-skills): `pull-request-sync-check.sh` after Bash, which flags an open pull request whose title or body has drifted from its commit.                                                                                                       |
 | `git-worktree-manager-hooks`, `git-worktree-manager-antigravity` | The `hooks-plugin` and `antigravity-plugin` packages of [`git-worktree-manager`](https://github.com/nhooey/git-worktree-manager): `SubagentStop` releases a finished subagent's worktree lock, `SessionStart` surfaces the last sweep's attention notice once a day per repository, and the Antigravity `PreToolUse` hook allows file tools targeting the active workspace's sibling `.worktrees` directory. |
-| `coding-agent-kanban-turns` | The `plugin` package of [`coding-agent-kanban-turns`](https://github.com/nhooey/coding-agent-kanban-turns): the kanban turn responses' mod, which draws clickable answers for Decide items and registers the `kanban_options` tool. |
 | `agentelegraph`, `agentelegraph-antigravity`, `agentelegraph-codex`, `agentelegraph-opencode` | The multi-runtime plugin packages of [`agentelegraph`](https://github.com/nhooey/agentelegraph): peer-to-peer MCP messaging across Claude Code, Antigravity, Codex and OpenCode sessions, with its `agentelegraph` skill and hooks pointing at the pinned binary. Enable the local broker daemon with `services.agentelegraph.enable = true` from `agentelegraph`'s Home Manager or nix-darwin module. |
 | `agentree-statusline`       | The `plugin/` folder of [`agentree-statusline`](https://github.com/nhooey/agentree-statusline), built here with `mkClaudePlugin` from the `flake = false` input `agentree-statusline-src`: the mod that draws the session and its subagents as a live tree above the prompt, with cost, plan usage and timing. |
 | `claffeinate`               | [`claffeinate`](https://github.com/nhooey/claffeinate), built from the input `claffeinate-src`: hooks that keep the Mac awake through `caffeinate` while a turn, subagent or background shell runs, its `claffeinate` command and its `set` and `status` skills; its hook and command run the pinned `jq`. |
 | `terminal-width`            | [`claude-code-terminal-width`](https://github.com/nhooey/claude-code-terminal-width), built from the input `claude-code-terminal-width-src`: the mod that tells the model the terminal's width when it changes. |
 | `nix-devshell-cached-exports` | [`nix-devshell-cached-exports`](https://github.com/nhooey/nix-devshell-cached-exports), built from the input `nix-devshell-cached-exports-src`: hooks that load the project's Nix devshell into every Bash command, and the `worktree-worker` agent; its hooks run the command its `package.nix` builds from the same pin. |
 
-An update to any of them is a lock bump here (`agent-plugins update coding-agent-skills`, `agent-plugins update git-skills`, `agent-plugins update coding-agent-kanban-turns`, or `agent-plugins update` with the plugin's `*-src` input), then a lock bump of this flake in the system configuration that installs it, and a switch.
+An update to any of them is a lock bump here (`agent-plugins update coding-agent-skills`, `agent-plugins update git-skills`, `agent-plugins update agentelegraph`, or `agent-plugins update` with the plugin's `*-src` input), then a lock bump of this flake in the system configuration that installs it, and a switch.
 Claude Code loads the new build at the next session start.
 
 One package isn't a plugin: `git-push-force-safely-hooks` is the [`git-skills`](https://github.com/nhooey/git-skills) folder for a global `core.hooksPath`, passed through at the same pin as `git-skills-hooks`.
@@ -68,7 +67,7 @@ Set it with Home Manager's `programs.git.extraConfig.core.hooksPath = "${inputs.
     # Installed and enabled in the managed drop-in: no session can turn them off.
     managedPlugins = [ inputs.agent-plugins-nixpkgs.packages.aarch64-darwin.cc-safety-net ];
     # Installed only: enable them in your own settings, so `claude --plugin-dir` can override them.
-    userPlugins = [ inputs.agent-plugins-nixpkgs.packages.aarch64-darwin.coding-agent-kanban-turns ];
+    userPlugins = [ inputs.agent-plugins-nixpkgs.packages.aarch64-darwin.agentree-statusline ];
     # Optional: CC Safety Net rulebooks, served read-only from the store.
     ccSafetyNet.rulebooks = [
       {
@@ -103,7 +102,7 @@ On activation it writes `/Library/Application Support/ClaudeCode/managed-setting
 A plugin you develop goes in `userPlugins`, and you enable it in your own settings, such as `~/.claude/settings.json`:
 
 ```json
-{ "enabledPlugins": { "coding-agent-kanban-turns@nix-pinned": true } }
+{ "enabledPlugins": { "agentree-statusline@nix-pinned": true } }
 ```
 
 A managed `enabledPlugins` entry locks the plugin's name, so `claude --plugin-dir` can't load a working copy over it (Claude Code's [plugin name conflicts](https://code.claude.com/docs/en/plugins/loading.md)); a user setting gives way to it.
@@ -159,7 +158,7 @@ Every hook that can deny or replace an action has a mode, set by name in `hookMo
 ```nix
 services.agent-plugins.hookModes = {
   scratchpad-guard = "deny";
-  reply-lint = "off";
+  browser-check = "off";
 };
 ```
 
@@ -177,9 +176,8 @@ A hook left at `remind` enforces nothing, so these, still at `remind`, are liste
 | ------------------ | --------------------------- | -------------------------------------------------------- |
 | `scratchpad-guard` | `coding-agent-skills-hooks` | a call that writes a scratchpad script, at PreToolUse    |
 | `browser-check`    | `coding-agent-skills-hooks` | a Claude in Chrome call, wrong browser, at PreToolUse    |
-| `reply-lint`       | `coding-agent-skills-hooks` | a final reply the reply lint fails, at Stop              |
 
-These three still read their mode from a line in their skill's preferences file; reading it through `hook_mode` instead is a change in `coding-agent-skills`, whose hooks plugin then needs `mkClaudePlugin` from this flake to carry the helper.
+These two still read their mode from a line in their skill's preferences file; reading it through `hook_mode` instead is a change in `coding-agent-skills`, whose hooks plugin then needs `mkClaudePlugin` from this flake to carry the helper.
 
 ## Library and modules
 

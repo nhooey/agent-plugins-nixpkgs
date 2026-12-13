@@ -7,7 +7,7 @@
   # 2. FIRST-PARTY plugins: a repository that exports its plugin as a flake package of its own
   #    is taken as an input and passed through: coding-agent-skills and git-skills as their
   #    `hooks-plugin` packages, git-worktree-manager as its `hooks-plugin` and `antigravity-plugin`
-  #    packages, and coding-agent-kanban-turns as its `plugin` package.
+  #    packages, and agentelegraph as its multi-runtime plugin packages.
   #    agentree-statusline, claffeinate, terminal-width and nix-devshell-cached-exports are the
   #    exception: their flakes export no plugin package with the passthru the module reads, so
   #    pkgs/ builds them from `flake = false` *-src inputs, as it does the vendored plugins.
@@ -64,16 +64,6 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
-      };
-    };
-    # The kanban turn responses' mod, as its `plugin` package, which it builds with
-    # agent-plugins-nix's flakeModules.claudePlugin.
-    coding-agent-kanban-turns = {
-      url = "github:nhooey/coding-agent-kanban-turns";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        agent-plugins-nix.follows = "agent-plugins-nix";
       };
     };
     # Local Streamable HTTP MCP broker for peer-to-peer messaging across agent sessions,
