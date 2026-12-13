@@ -136,10 +136,10 @@ class Plan(unittest.TestCase):
         with self.assertRaisesRegex(ap.UsageError, "unknown input no-such-src"):
             plan("update", "no-such-src")
 
-    def test_skills_runs_the_sub_flake_reconcile(self):
+    def test_skills_reconciles_the_manifest(self):
         self.assertEqual(
             plan("skills"),
-            [["nix", "run", "./skills-devshell#reconcile", "--", "--scope=project"]],
+            [["nix", "run", "github:nhooey/agent-skills-nix#reconcile"]],
         )
 
 

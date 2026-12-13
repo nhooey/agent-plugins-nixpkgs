@@ -79,7 +79,7 @@ def plan(args: argparse.Namespace, system: str, lock: dict) -> list[list[str]]:
             )
         return [["nix", "flake", "update", *names]]
     if args.command == "skills":
-        return [["nix", "run", "./skills-devshell#reconcile", "--", "--scope=project"]]
+        return [["nix", "run", "github:nhooey/agent-skills-nix#reconcile"]]
     raise UsageError(f"no plan for command {args.command!r}")
 
 
@@ -133,7 +133,7 @@ def parser() -> argparse.ArgumentParser:
 
     sub.add_parser(
         "skills",
-        help="install the agent skills in .agents/skills/, as entering the shell does",
+        help="reconcile the agent skills in .agents/skills/ from .agents/skills.yaml",
     )
     return p
 

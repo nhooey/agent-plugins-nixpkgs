@@ -230,7 +230,7 @@ Claude Code builder details:
 
 ## Dev shell
 
-`nix develop` enters a [numtide devshell](https://github.com/numtide/devshell) and installs the agent skills in `.agents/skills/`; `menu` lists its commands.
+`nix develop` enters a [numtide devshell](https://github.com/numtide/devshell); `menu` lists its commands.
 Its tool, `agent-plugins`, takes the command tokens `build`, `check`, `fmt`, `list`, `update` and `skills`, each with `--help`, and `--dry-run` prints the `nix` commands a token runs without running them.
 
 ## Checks
