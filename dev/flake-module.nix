@@ -29,9 +29,7 @@
         };
       };
 
-      # The dev shell: `menu` lists its commands, and entering it installs the agent skills
-      # from the `skills-devshell/` sub-flake, run by path so its skill inputs stay out of
-      # this flake's lock.
+      # The dev shell: `menu` lists its commands.
       devshells.default = {
         name = "agent-plugins-nixpkgs";
         motd = ''
@@ -51,7 +49,6 @@
             help = "build, check, fmt, list, update or skills; --help for each";
           }
         ];
-        devshell.startup.agent-skills.text = "agent-plugins skills";
       };
 
       # Behaviour checks live in tests/, one file per concern; formatting is wired by
