@@ -95,6 +95,17 @@ in
     ];
   };
 
+  # Tells the model the terminal's width when it changes: one mod module, and its state types,
+  # built from agentree-statusline's terminal-width/ folder.
+  terminal-width = mkClaudePlugin {
+    src = /. + builtins.unsafeDiscardStringContext "${inputs.agentree-statusline-src}/terminal-width";
+    include = [
+      ".claude-plugin/plugin.json"
+      "hooks"
+      "types"
+    ];
+  };
+
   # Plugins whose repository root is the plugin, built the same way; `include` leaves out each
   # repository's flake, tests and developer tools.
 
@@ -119,16 +130,6 @@ in
       substituteInPlace bin/claffeinate --replace-fail 'set -euo pipefail' \
         $'set -euo pipefail\nPATH="${lib.getBin pkgs.jq}/bin:$PATH"'
     '';
-  };
-
-  # Tells the model the terminal's width when it changes: one mod module, and its state types.
-  terminal-width = mkClaudePlugin {
-    src = /. + builtins.unsafeDiscardStringContext "${inputs.claude-code-terminal-width-src}";
-    include = [
-      ".claude-plugin/plugin.json"
-      "hooks"
-      "types"
-    ];
   };
 
   # Loads the project's Nix devshell into every Bash command, and adds the worktree-worker

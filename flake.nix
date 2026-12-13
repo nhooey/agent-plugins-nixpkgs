@@ -115,9 +115,9 @@
         agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
       };
     };
-    # The agent tree status line's mod, built in pkgs/ from its plugin/ folder with
-    # lib.mkClaudePlugin, for the passthru the module reads. A plain source: its flake's
-    # dev-shell inputs aren't needed here.
+    # The agent tree status line and terminal-width mods, built in pkgs/ from the plugin/
+    # and terminal-width/ folders with lib.mkClaudePlugin, for the passthru the module reads.
+    # A plain source: its flake's dev-shell inputs aren't needed here.
     agentree-statusline-src = {
       url = "github:nhooey/agentree-statusline";
       flake = false;
@@ -125,10 +125,6 @@
     # Plugins whose repository root is the plugin, built in pkgs/ like agentree-statusline.
     claffeinate-src = {
       url = "github:nhooey/claffeinate";
-      flake = false;
-    };
-    claude-code-terminal-width-src = {
-      url = "github:nhooey/claude-code-terminal-width";
       flake = false;
     };
     nix-devshell-cached-exports-src = {

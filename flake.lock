@@ -99,11 +99,11 @@
     "agentree-statusline-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797066412,
-        "narHash": "sha256-xAGYTb/Jg/+dUAqjPiVFwghVCDO+rhD2wc/J+t87cAs=",
+        "lastModified": 1797197857,
+        "narHash": "sha256-L5jg48VQO3KawAbv1F078JLgSORK9YZxDHdwzkIAYBw=",
         "owner": "nhooey",
         "repo": "agentree-statusline",
-        "rev": "4b5f017997228ff817ee692298056763d5ffa551",
+        "rev": "fce03a3c3450490a2391789958206ec2e088ef34",
         "type": "github"
       },
       "original": {
@@ -142,22 +142,6 @@
       "original": {
         "owner": "nhooey",
         "repo": "claffeinate",
-        "type": "github"
-      }
-    },
-    "claude-code-terminal-width-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796984746,
-        "narHash": "sha256-mNfbB8ecED49arlkkWR9f7I3ry2rK4GSZ+pJVyA82y4=",
-        "owner": "nhooey",
-        "repo": "claude-code-terminal-width",
-        "rev": "9d56c6e1cda41dc71a01de520c9b8155480d77cf",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "repo": "claude-code-terminal-width",
         "type": "github"
       }
     },
@@ -541,7 +525,6 @@
         "agentree-statusline-src": "agentree-statusline-src",
         "cc-safety-net-src": "cc-safety-net-src",
         "claffeinate-src": "claffeinate-src",
-        "claude-code-terminal-width-src": "claude-code-terminal-width-src",
         "coding-agent-skills": "coding-agent-skills",
         "flake-parts": "flake-parts",
         "git-skills": "git-skills",
