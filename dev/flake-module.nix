@@ -5,6 +5,7 @@
 }:
 {
   imports = [
+    inputs.devshell.flakeModule
     inputs.treefmt-nix.flakeModule
   ];
 
@@ -29,16 +30,28 @@
       };
 
       # The dev shell: `menu` lists its commands, and entering it installs the agent skills
-      # (see devshell.nix).
-      devShells.default = import ../devshell.nix {
-        inherit pkgs;
-        mkShell = inputs.devshell.legacyPackages.${system}.mkShell;
-        agent-plugins = agentPluginsTool;
-        extraPackages = [
+      # from the `skills-devshell/` sub-flake, run by path so its skill inputs stay out of
+      # this flake's lock.
+      devshells.default = {
+        name = "agent-plugins-nixpkgs";
+        motd = ''
+          {bold}{14}🚀 Entering agent-plugins-nixpkgs dev shell{reset}
+          Run {bold}menu{reset} to list available commands.
+        '';
+        packages = [
+          pkgs.nixfmt
           plansPkg
           markdownSentencePerLine
-          pkgs.babashka
         ];
+        commands = [
+          # flake
+          {
+            category = "flake";
+            package = agentPluginsTool;
+            help = "build, check, fmt, list, update or skills; --help for each";
+          }
+        ];
+        devshell.startup.agent-skills.text = "agent-plugins skills";
       };
 
       # Behaviour checks live in tests/, one file per concern; formatting is wired by
