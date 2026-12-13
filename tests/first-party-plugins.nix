@@ -83,7 +83,14 @@ let
   ndceExe = lib.getExe (
     pkgs.callPackage "${self.inputs.nix-devshell-cached-exports-src}/package.nix" { }
   );
+  gwmAntigravityDir = self.lib.mkAntigravityPluginDir pkgs {
+    name = "git-worktree-manager-check";
+    plugins = [ p.git-worktree-manager-antigravity ];
+  };
 in
+assert lib.assertMsg
+  (p.git-worktree-manager-antigravity.antigravityPluginName == "git-worktree-manager")
+  "git-worktree-manager-antigravity antigravityPluginName mismatch: ${p.git-worktree-manager-antigravity.antigravityPluginName}";
 pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; } ''
   source ${helpers}
 
@@ -202,6 +209,17 @@ pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; }
   test "$(grep -cF 'command -v ${ndceExe} ' env-file)" -ge 1 \
     && grep -qF '"$(${ndceExe} ' env-file \
     || fail "session-start's CLAUDE_ENV_FILE lines don't name the pinned command: $(cat env-file)"
+
+  # git-worktree-manager Antigravity plugin
+  test -f ${p.git-worktree-manager-antigravity}/plugin.json \
+    || fail "git-worktree-manager-antigravity lacks plugin.json"
+  test -f ${p.git-worktree-manager-antigravity}/hooks.json \
+    || fail "git-worktree-manager-antigravity lacks hooks.json"
+  grep -q '/nix/store/.*-git-worktree-manager.*/bin/git-worktree-manager hook pre-tool-use' \
+    ${p.git-worktree-manager-antigravity}/hooks.json \
+    || fail "git-worktree-manager-antigravity hooks.json does not reference a store git-worktree-manager binary"
+  test -d ${gwmAntigravityDir}/git-worktree-manager \
+    || fail "mkAntigravityPluginDir did not include git-worktree-manager"
 
   touch $out
 ''
