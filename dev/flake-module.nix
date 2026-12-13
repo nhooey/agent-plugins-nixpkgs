@@ -53,6 +53,15 @@
           plans =
             pkgs.runCommand "plans-check"
               {
+                src = pkgs.lib.fileset.toSource {
+                  root = ../.;
+                  fileset = pkgs.lib.fileset.unions (
+                    map pkgs.lib.fileset.maybeMissing [
+                      ../plans
+                      ../.agents/skills/software-design-declarative-plan-graph.preferences.md
+                    ]
+                  );
+                };
                 nativeBuildInputs = [
                   plansPkg
                   pkgs.jq
@@ -60,12 +69,12 @@
               }
               ''
                 set -euo pipefail
-                if [ ! -d "${self}/plans" ] && [ ! -f "${self}/.agents/skills/software-design-declarative-plan-graph.preferences.md" ]; then
+                if [ ! -d "$src/plans" ] && [ ! -f "$src/.agents/skills/software-design-declarative-plan-graph.preferences.md" ]; then
                   echo "No plans directory present; skipping plans check."
                   touch "$out"
                   exit 0
                 fi
-                out_json=$(plans -C ${self} check --json)
+                out_json=$(plans -C "$src" check --json)
                 echo "$out_json"
                 jq -e '.ok == true and (.errors | length == 0) and (.warnings | length == 0)' <<<"$out_json" >/dev/null
                 touch "$out"
