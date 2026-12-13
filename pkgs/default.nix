@@ -64,14 +64,13 @@ in
     git-push-force-safely-hooks = inputs.git-skills.packages.${system}.git-push-force-safely-hooks;
   }
 )
-# First-party plugins with code of their own: coding-agent-kanban-turns and agentelegraph are
-# passed through from their repositories' flakes, and the rest are built here.
+# First-party plugins with code of their own: agentelegraph is passed through from its
+# repository's flake, and the rest are built here.
 // (
   let
     inherit (pkgs.stdenv.hostPlatform) system;
   in
   {
-    coding-agent-kanban-turns = inputs.coding-agent-kanban-turns.packages.${system}.plugin;
     agentelegraph = inputs.agentelegraph.packages.${system}.plugin;
     agentelegraph-antigravity = inputs.agentelegraph.packages.${system}.antigravity-plugin;
     agentelegraph-codex = inputs.agentelegraph.packages.${system}.codex-plugin;
