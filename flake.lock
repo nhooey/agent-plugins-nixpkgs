@@ -1212,11 +1212,11 @@
         "treefmt-nix": "treefmt-nix_11"
       },
       "locked": {
-        "lastModified": 1796985791,
-        "narHash": "sha256-OOv1qR8FjzU1JFcs0nLTs2y08I3oZKoXvQxsHYEnOdQ=",
+        "lastModified": 1797158218,
+        "narHash": "sha256-XR5m0n8BcllgYk6Wc1YzfqhrNG3kzM7SGX3mUHiaQas=",
         "owner": "nhooey",
         "repo": "git-worktree-manager",
-        "rev": "94f9ce4b1c9ffd6fb60ce3ecb287cc840d7eae6b",
+        "rev": "61e66ed15187d76251c3ddad45b20d54be2009d6",
         "type": "github"
       },
       "original": {
