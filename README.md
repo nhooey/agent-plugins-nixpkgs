@@ -17,7 +17,7 @@ Its sibling for skills is [`agent-skills-nixpkgs`](https://github.com/nhooey/age
 | `trailofbits-spec-to-code-compliance`  | [spec-to-code-compliance](https://github.com/trailofbits/skills/tree/main/plugins/spec-to-code-compliance): checks an implementation against its spec.                                                                  |
 
 Vendored plugins come from `flake = false` inputs, so `flake.lock` pins them.
-Update one with `agent-plugins update cc-safety-net-src` in the dev shell, or all of them with `agent-plugins update`.
+Update one with `nix flake update cc-safety-net-src`, or all of them with `nix flake update`.
 
 To load a plugin without some of its skills, override it:
 
@@ -47,7 +47,7 @@ These come through so far: the three `*-hooks` plugins are hooks-only, and the o
 | `terminal-width`            | The `terminal-width/` folder of [`agentree-statusline`](https://github.com/nhooey/agentree-statusline), built here with `mkClaudePlugin` from the `flake = false` input `agentree-statusline-src`: the mod that tells the model the terminal's width when it changes. |
 | `nix-devshell-cached-exports` | [`nix-devshell-cached-exports`](https://github.com/nhooey/nix-devshell-cached-exports), built from the input `nix-devshell-cached-exports-src`: hooks that load the project's Nix devshell into every Bash command, and the `worktree-worker` agent; its hooks run the command its `package.nix` builds from the same pin. |
 
-An update to any of them is a lock bump here (`agent-plugins update coding-agent-skills`, `agent-plugins update git-skills`, `agent-plugins update agentelegraph`, or `agent-plugins update` with the plugin's `*-src` input), then a lock bump of this flake in the system configuration that installs it, and a switch.
+An update to any of them is a lock bump here (`nix flake update coding-agent-skills`, `nix flake update git-skills`, `nix flake update agentelegraph`, or `nix flake update` with the plugin's `*-src` input), then a lock bump of this flake in the system configuration that installs it, and a switch.
 Claude Code loads the new build at the next session start.
 
 One package isn't a plugin: `git-push-force-safely-hooks` is the [`git-skills`](https://github.com/nhooey/git-skills) folder for a global `core.hooksPath`, passed through at the same pin as `git-skills-hooks`.
@@ -230,12 +230,11 @@ Claude Code builder details:
 
 ## Dev shell
 
-`nix develop` enters a [numtide devshell](https://github.com/numtide/devshell); `menu` lists its commands.
-Its tool, `agent-plugins`, takes the command tokens `build`, `check`, `fmt`, `list`, `update` and `skills`, each with `--help`, and `--dry-run` prints the `nix` commands a token runs without running them.
+`nix develop` enters a [numtide devshell](https://github.com/numtide/devshell) with `nixfmt`, `plans` and `markdown-sentence-per-line`; `menu` lists its commands.
 
 ## Checks
 
-`agent-plugins check`, or `nix flake check`, runs the checks in `tests/`, one file per concern, with shared shell in `tests/lib/helpers.sh`:
+`nix flake check` runs the checks in `tests/`, one file per concern, with shared shell in `tests/lib/helpers.sh`:
 
 - `agent-plugins-nix-reexports`: every `lib` builder, `flakeModules` entry, `homeManagerModules.default` and `darwinModules.default` from `agent-plugins-nix` is re-exported here.
 - `vendored-plugins`: each plugin's name, version and derivation name come from its manifest, Safety Net's hook runs the pinned node, and `excludeSkills` removes exactly the skill it names.
@@ -252,5 +251,4 @@ Its tool, `agent-plugins`, takes the command tokens `build`, `check`, `fmt`, `li
   The old `plugins` name still sets `managedPlugins`, with a warning, and merges with it; with only `userPlugins`, nothing is enabled and the marketplace is still registered.
   A plugin name listed twice, in one list or across both, fails an assertion, and so does a user plugin set in `extraSettings.enabledPlugins`.
 - `hook-mode`: a test plugin's hook (`tests/fixtures/hook-mode-plugin`), run with the `AGENT_HOOK_MODES` the module writes, denies at `deny`, adds context at `remind` and is silent at `off`; with no `hookModes`, no file, or a name or value the file lacks, every hook reports `remind`; and every plugin `mkClaudePlugin` builds here carries the helper.
-- `agent-plugins-cli`: the dev shell tool's unit tests of its argument parsing and the `nix` commands each token plans pass, its `--help` lists every token, and `update` rejects an input `flake.lock` lacks.
-- `formatting`: fails if `nix fmt` (treefmt running nixfmt and ruff) would change a file.
+- `formatting`: fails if `nix fmt` (treefmt running `nixfmt` and `markdown-sentence-per-line`) would change a file.
