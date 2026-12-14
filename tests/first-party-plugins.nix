@@ -1,6 +1,7 @@
 # Each first-party hooks plugin passed through from its skill repository is named by its
-# manifest, carries the passthru mkMarketplace reads, and holds every script its hooks.json
-# runs as `bash "${CLAUDE_PLUGIN_ROOT}/scripts/<name>"`.
+# manifest, carries the passthru mkMarketplace reads, and holds every script or binary its
+# hooks.json runs as `bash "${CLAUDE_PLUGIN_ROOT}/scripts/<name>"` or
+# `"${CLAUDE_PLUGIN_ROOT}/bin/<name>"`.
 # agentree-statusline and terminal-width, built here from agentree-statusline's plugin/ and
 # terminal-width/ folders, are named by their manifests too, hold only the paths their `include`
 # lists, every module their hooks.json registers and every file their relative imports name, and
@@ -106,8 +107,14 @@ pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; }
     test -n "$commands" || fail "${e.name} has no hook commands"
     while IFS= read -r command; do
       script=$(echo "$command" | sed -n 's|^bash "''${CLAUDE_PLUGIN_ROOT}/\(scripts/[^"]*\)"$|\1|p')
-      test -n "$script" || fail "${e.name} hook command doesn't run a plugin script with bash: $command"
-      test -f "${e.drv}/$script" || fail "${e.name} lacks $script, which its hooks.json runs"
+      bin=$(echo "$command" | sed -n 's|^"''${CLAUDE_PLUGIN_ROOT}/\(bin/[^"]*\)"$|\1|p')
+      if test -n "$script"; then
+        test -f "${e.drv}/$script" || fail "${e.name} lacks $script, which its hooks.json runs"
+      elif test -n "$bin"; then
+        test -x "${e.drv}/$bin" || fail "${e.name} lacks an executable $bin, which its hooks.json runs"
+      else
+        fail "${e.name} hook command doesn't run a plugin script or binary: $command"
+      fi
     done <<< "$commands"
   '') expected}
 

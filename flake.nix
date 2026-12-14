@@ -25,19 +25,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        agent-skills-nix.inputs = {
-          nixpkgs.follows = "nixpkgs";
-          systems.follows = "systems";
-          flake-parts.follows = "flake-parts";
-          treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
-          document-skills.inputs = {
-            nixpkgs.follows = "nixpkgs";
-            systems.follows = "systems";
-            flake-parts.follows = "flake-parts";
-            treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
-            agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
-          };
-        };
       };
     };
 
@@ -64,10 +51,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
-        agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
-        document-skills.follows = "agent-plugins-nix/agent-skills-nix/document-skills";
       };
     };
     git-skills = {
@@ -76,16 +60,11 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
-        agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
-        document-skills.follows = "agent-plugins-nix/agent-skills-nix/document-skills";
         git-worktree-manager.follows = "git-worktree-manager";
         git-marshal.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
-          treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
-          agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
         };
       };
     };
@@ -97,8 +76,6 @@
       inputs = {
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
-        agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
       };
     };
     # Local Streamable HTTP MCP broker for peer-to-peer messaging across agent sessions,
@@ -110,9 +87,7 @@
       inputs = {
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "agent-plugins-nix/treefmt-nix";
         agent-plugins-nix.follows = "agent-plugins-nix";
-        agent-skills-nix.follows = "agent-plugins-nix/agent-skills-nix";
       };
     };
     # The agent tree status line and terminal-width mods, built in pkgs/ from the plugin/
