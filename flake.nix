@@ -52,6 +52,13 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         agent-plugins-nix.follows = "agent-plugins-nix";
+        crane.follows = "agentelegraph/crane";
+        agent-skills-nix.inputs = {
+          systems.follows = "systems";
+          flake-parts.follows = "flake-parts";
+          devshell.follows = "coding-agent-skills/devshell";
+        };
+        document-skills.inputs.devshell.follows = "coding-agent-skills/devshell";
       };
     };
     git-skills = {
@@ -61,10 +68,18 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         agent-plugins-nix.follows = "agent-plugins-nix";
+        agent-skills-nix.follows = "coding-agent-skills/agent-skills-nix";
+        devshell.follows = "coding-agent-skills/devshell";
+        document-skills.follows = "coding-agent-skills/document-skills";
+        treefmt-nix.follows = "coding-agent-skills/treefmt-nix";
         git-worktree-manager.follows = "git-worktree-manager";
+        # Keeps its own nixpkgs and crane pins (no nixpkgs.follows or crane.follows) so Crane's
+        # buildDepsOnly derivation stays cache-aligned with upstream builds across independent
+        # nixpkgs bumps.
         git-marshal.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
+          cli-plugins.follows = "agentelegraph/cli-plugins";
         };
       };
     };
@@ -76,12 +91,16 @@
       inputs = {
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        cli-plugins.follows = "agentelegraph/cli-plugins";
+        devshell.follows = "coding-agent-skills/devshell";
+        treefmt-nix.follows = "coding-agent-skills/treefmt-nix";
       };
     };
     # Local Streamable HTTP MCP broker for peer-to-peer messaging across agent sessions,
     # exporting Claude Code, Antigravity, Codex, and OpenCode plugins via agent-plugins-nix.
-    # Keeps its own nixpkgs (no nixpkgs.follows) so Crane's agentelegraph-deps derivation
-    # stays cache-aligned with upstream agentelegraph builds across independent nixpkgs bumps.
+    # Keeps its own nixpkgs and crane pins (no nixpkgs.follows or crane.follows) so Crane's
+    # agentelegraph-deps derivation stays cache-aligned with upstream builds across independent
+    # nixpkgs bumps.
     agentelegraph = {
       url = "github:nhooey/agentelegraph";
       inputs = {
