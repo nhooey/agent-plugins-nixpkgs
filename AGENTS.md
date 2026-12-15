@@ -6,7 +6,7 @@ AI coding agent plugins packaged with Nix, backed by [`agent-plugins-nix`](https
 - `pkgs/` builds the vendored third-party plugins, and `agentree-statusline`, `claffeinate`, `terminal-width` and `nix-devshell-cached-exports`, from the `flake = false` `*-src` inputs, and passes the other first-party plugins through from their repositories' flakes.
 - `lib`, `flakeModules` (`claudePlugin`, `antigravityPlugin`, `codexPlugin`, `openCodePlugin`), `homeManagerModules.default` and `darwinModules.default` are re-exported from [`agent-plugins-nix`](https://github.com/nhooey/agent-plugins-nix).
 - `.agents/skills.yaml` declares the project's AI skills from `agent-skills-nixpkgs`' `skill-packaging` family.
-- `dev/flake-module.nix` defines the dev shell; `scripts/agent_plugins.py` is its `agent-plugins` tool.
+- `dev/flake-module.nix` defines the dev shell, formatter and checks.
 
 ## Managed and user plugins
 
@@ -16,12 +16,12 @@ The README's [nix-darwin module](README.md#nix-darwin-module) section has the op
 ## Build and test
 
 `nix develop` enters the dev shell; `menu` lists its commands.
-Each `agent-plugins` command token prints the `nix` commands it runs, and `--dry-run` only prints them:
+Use standard flake commands to build, check, format and update inputs:
 
 ```bash
-agent-plugins build cc-safety-net      # or any other package; --all builds every one
-agent-plugins check                    # nix flake check; name checks to run only those
-agent-plugins fmt                      # formats the Nix and Python files through treefmt
-agent-plugins update cc-safety-net-src # bumps one input; no name bumps every *-src input
-agent-plugins list                     # the plugin packages
+nix build --no-link .#cc-safety-net   # or any other package
+nix flake check                       # run all checks in tests/ and formatting
+nix fmt                               # format Nix and Markdown files through treefmt
+nix flake update cc-safety-net-src    # bump one input (or omit the name to bump all)
+nix eval --json .#packages.aarch64-darwin --apply builtins.attrNames
 ```

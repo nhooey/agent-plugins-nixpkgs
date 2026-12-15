@@ -12,9 +12,6 @@
   perSystem =
     { pkgs, system, ... }:
     let
-      # The `agent-plugins` command-line tool, kept out of `packages`, which lists plugins and
-      # git-skills' git hooks folder.
-      agentPluginsTool = pkgs.callPackage ../scripts/agent-plugins.nix { };
       markdownSentencePerLine = inputs.document-skills.packages.${system}.markdown-sentence-per-line;
       plansPkg = inputs.declarative-plans.packages.${system}.plans;
     in
@@ -22,7 +19,6 @@
       treefmt = {
         projectRootFile = "flake.nix";
         programs.nixfmt.enable = true;
-        programs.ruff-format.enable = true;
         settings.formatter.markdown-sentence-per-line = {
           command = pkgs.lib.getExe markdownSentencePerLine;
           includes = [ "*.md" ];
@@ -41,14 +37,6 @@
           plansPkg
           markdownSentencePerLine
         ];
-        commands = [
-          # flake
-          {
-            category = "flake";
-            package = agentPluginsTool;
-            help = "build, check, fmt, list, update or skills; --help for each";
-          }
-        ];
       };
 
       # Behaviour checks live in tests/, one file per concern; formatting is wired by
@@ -57,7 +45,6 @@
         (import ../tests {
           inherit self pkgs;
           inherit (inputs) devshell;
-          agent-plugins = agentPluginsTool;
         })
         // {
           plans =

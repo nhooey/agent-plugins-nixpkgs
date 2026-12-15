@@ -1,11 +1,10 @@
 # The flake's checks, one file per concern. Each takes the flake's `self` and the `pkgs` of the
-# system being checked (agent-plugins-cli also the dev shell's tool); tests/lib/helpers.sh holds the shell they share,
+# system being checked; tests/lib/helpers.sh holds the shell they share,
 # and tests/lib/darwin-activation.nix the module evaluation the module's checks share.
 {
   self,
   pkgs,
   devshell,
-  agent-plugins,
 }:
 let
   args = {
@@ -31,5 +30,4 @@ in
   safety-net-rulebooks = import ./safety-net-rulebooks.nix args;
   darwin-module = import ./darwin-module.nix (args // { inherit evalConfig activationText; });
   hook-mode = import ./hook-mode.nix (args // { inherit activationText; });
-  agent-plugins-cli = import ./agent-plugins-cli.nix { inherit self pkgs agent-plugins; };
 }
