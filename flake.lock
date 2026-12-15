@@ -73,11 +73,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797280336,
-        "narHash": "sha256-oK2jqpT1EbbJ9+g74yYckgq9TDSYU9DJLIsl8Ou7srQ=",
+        "lastModified": 1797375745,
+        "narHash": "sha256-p/IO9mUvEU1hLZXpyhHjXAP/i/Xjw5vNMq1kFpPr7KY=",
         "owner": "nhooey",
         "repo": "agentelegraph",
-        "rev": "e13bf54565a7b1cc3e7e332afb62b42946c54416",
+        "rev": "415c3d89382b88bf4ec7207115ab7da3bb737b71",
         "type": "github"
       },
       "original": {
@@ -462,11 +462,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "github"
       },
       "original": {
