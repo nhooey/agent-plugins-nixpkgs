@@ -39,7 +39,7 @@
         ];
       };
 
-      # Behaviour checks live in tests/, one file per concern; formatting is wired by
+      # Behaviour checks live in tests/unit/, one file per concern; formatting is wired by
       # treefmt-nix, and plan graph validation runs via declarative-plans.
       checks =
         (import ../tests {
