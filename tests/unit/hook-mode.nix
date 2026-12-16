@@ -12,7 +12,7 @@
 let
   inherit (pkgs) lib;
   p = self.packages.${pkgs.stdenv.hostPlatform.system};
-  plugin = self.lib.mkClaudePlugin pkgs { src = ./fixtures/hook-mode-plugin; };
+  plugin = self.lib.mkClaudePlugin pkgs { src = ../fixtures/hook-mode-plugin; };
   # The activation script the module writes for these hookModes, with the test plugin installed.
   activation =
     name: hookModes:

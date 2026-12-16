@@ -9,7 +9,7 @@
   helpers,
 }:
 let
-  src = ./fixtures/include-plugin;
+  src = ../fixtures/include-plugin;
   build = include: self.lib.mkClaudePlugin pkgs { inherit src include; };
   whole = self.lib.mkClaudePlugin pkgs { inherit src; };
   defaults = build [

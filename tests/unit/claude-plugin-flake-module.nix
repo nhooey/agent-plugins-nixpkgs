@@ -12,7 +12,7 @@ let
   inherit (pkgs) lib;
   inherit (pkgs.stdenv.hostPlatform) system;
   inherit (self.inputs) nixpkgs;
-  src = ./fixtures/hook-mode-plugin;
+  src = ../fixtures/hook-mode-plugin;
   consumer =
     imports: claudePlugin:
     self.inputs.flake-parts.lib.mkFlake

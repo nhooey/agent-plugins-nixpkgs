@@ -234,7 +234,7 @@ Claude Code builder details:
 
 ## Checks
 
-`nix flake check` runs the checks in `tests/`, one file per concern, with shared shell in `tests/lib/helpers.sh`:
+`nix flake check` runs the checks in `tests/unit/`, one file per concern, with shared shell in `tests/helpers/helpers.sh`:
 
 - `agent-plugins-nix-reexports`: every `lib` builder, `flakeModules` entry, `homeManagerModules.default` and `darwinModules.default` from `agent-plugins-nix` is re-exported here.
 - `vendored-plugins`: each plugin's name, version and derivation name come from its manifest, Safety Net's hook runs the pinned node, and `excludeSkills` removes exactly the skill it names.

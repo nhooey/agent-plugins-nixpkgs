@@ -1,4 +1,4 @@
-# The nix-darwin module, evaluated by tests/lib/darwin-activation.nix, writes a
+# The nix-darwin module, evaluated by tests/helpers/darwin-activation.nix, writes a
 # drop-in that installs the marketplace of managed and user plugins, enables only the managed
 # ones, points Safety Net at the rulebooks, points AGENT_HOOK_MODES at hook-modes.json and merges
 # extraSettings; disabled, it writes nothing.

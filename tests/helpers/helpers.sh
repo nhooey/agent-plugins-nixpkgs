@@ -1,4 +1,4 @@
-# Shared by the checks in tests/. Source it at the top of a runCommand script.
+# Shared by the checks in tests/unit/. Source it at the top of a runCommand script.
 # runCommand's `set -e` ignores a failing `! cmd`, so negative assertions go through these.
 
 fail() {
