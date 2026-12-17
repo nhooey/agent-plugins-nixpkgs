@@ -69,9 +69,6 @@
         flake-parts.follows = "flake-parts";
         agent-plugins-nix.follows = "agent-plugins-nix";
         agent-skills-nix.follows = "coding-agent-skills/agent-skills-nix";
-        devshell.follows = "coding-agent-skills/devshell";
-        document-skills.follows = "coding-agent-skills/document-skills";
-        treefmt-nix.follows = "coding-agent-skills/treefmt-nix";
         git-worktree-manager.follows = "git-worktree-manager";
         # Keeps its own nixpkgs and crane pins (no nixpkgs.follows or crane.follows) so Crane's
         # buildDepsOnly derivation stays cache-aligned with upstream builds across independent
@@ -179,7 +176,7 @@
         # shell-hygiene-secrets is exported once the pinned shell-skills-src has it.
         safetyNetRulebooks =
           let
-            path = src: name: "${src}/.cc-safety-net/rules/${name}/rulebook.json";
+            path = src: name: "${src}/rulebooks/${name}/rulebook.json";
             rulebook = src: name: nixpkgs.lib.importJSON (path src name);
           in
           {

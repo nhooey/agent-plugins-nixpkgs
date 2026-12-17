@@ -345,11 +345,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797277167,
-        "narHash": "sha256-g7DvMlf+tgzBK172TWG1MvuMg3laELG6nqV6nd4gCqw=",
+        "lastModified": 1797294855,
+        "narHash": "sha256-fLIYwGsBUGwFj4utSBtEhTPSmOl7WIe0GufqF7ghqco=",
         "owner": "nhooey",
         "repo": "git-marshal",
-        "rev": "a89a5979a52190eb383931cb8ecd662b72da859c",
+        "rev": "330351a3c7ad06c825b6e09f7888631ebd8c9fd1",
         "type": "github"
       },
       "original": {
@@ -367,14 +367,6 @@
           "coding-agent-skills",
           "agent-skills-nix"
         ],
-        "devshell": [
-          "coding-agent-skills",
-          "devshell"
-        ],
-        "document-skills": [
-          "coding-agent-skills",
-          "document-skills"
-        ],
         "flake-parts": [
           "flake-parts"
         ],
@@ -387,18 +379,14 @@
         ],
         "systems": [
           "systems"
-        ],
-        "treefmt-nix": [
-          "coding-agent-skills",
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1797279029,
-        "narHash": "sha256-PvGq0V5newug/zYJ3/2whut4CRsNJcAsV+V7N/XGbtg=",
+        "lastModified": 1797530219,
+        "narHash": "sha256-059v9KaIwue1RidfMjLMWvdll3xRMsoTPdVPbT+3wz0=",
         "owner": "nhooey",
         "repo": "git-skills",
-        "rev": "6f6f29f179089588ac8ea1ca8b10fc0f9db938f4",
+        "rev": "21c4ee0a3e3845459b5a758f154098f59fe89079",
         "type": "github"
       },
       "original": {
@@ -546,11 +534,11 @@
     "shell-skills-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796984910,
-        "narHash": "sha256-7LGyC/soaHTX91/lUd8aJ4/a16JHzreMGyObS2f3zyE=",
+        "lastModified": 1797533890,
+        "narHash": "sha256-gG0WDgV0u49njL2hE4xHhl9rzAFrJggq8tKRGSHy6sk=",
         "owner": "nhooey",
         "repo": "shell-skills",
-        "rev": "2f49712d68b20e22adf12ba136c5f7c5fb812aba",
+        "rev": "05b27a01b6be75ec31ffbd3436f787bd84434afe",
         "type": "github"
       },
       "original": {
