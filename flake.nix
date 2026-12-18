@@ -140,14 +140,12 @@
       ...
     }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = [
-        "aarch64-darwin"
-        "aarch64-linux"
-        "x86_64-linux"
-      ];
+      # x86_64-darwin is intentionally excluded because upstream plugin inputs
+      # do not support Intel macOS.
+      systems = nixpkgs.lib.filter (s: s != "x86_64-darwin") (import inputs.systems);
 
       # Partition development-only outputs (`checks`, `devShells`, `formatter`) into `./dev`,
-      # keeping `devshell`, `treefmt-nix`, `document-skills`, and `declarative-plans` out of the
+      # keeping `devshell`, `treefmt-nix`, `document-skills`, and `nix-dev-modules` out of the
       # root `flake.lock` for downstream consumers.
       imports = [
         inputs.flake-parts.flakeModules.partitions

@@ -1,7 +1,8 @@
+# shellcheck shell=bash
 # The hook `check-guard`: a PreToolUse guard against any command holding the word "forbidden",
 # written the way a blocking hook reads its mode. At `deny` it denies the call; at `remind` it
 # adds context saying what it would have denied and lets the call run; at `off` it exits at once.
-# shellcheck source=../../../../lib/hook-mode.sh
+# shellcheck source=/dev/null
 source "${CLAUDE_PLUGIN_ROOT}/lib/hook-mode.sh"
 
 mode=$(hook_mode check-guard)
