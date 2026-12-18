@@ -196,7 +196,7 @@ Claude Code builder details:
 
 - `lib.mkClaudePlugin pkgs { src, include ? null, excludeSkills ? [ ], postPatch ? "" }`: copies a plugin directory into the store, removes the `skills/` directories named in `excludeSkills`, adds the hook-mode helper as `lib/hook-mode.sh` with a pinned `jq` (a plugin that already has that file fails the build), runs `postPatch`, and reads its name and version from `.claude-plugin/plugin.json`.
   The result is overridable with `.override`.
-  With `include`, a list of paths relative to `src`, only those are copied, through `lib.fileset`, and any that don't exist are skipped, so a plugin's repository can leave its tests, docs and flake out of the build; `src` must then be a path, such as `./.`.
+  With `include`, a list of paths relative to `src`, only those are copied (through `lib.fileset` for Nix paths, or in a derivation for store paths, derivations and flake inputs), and any that don't exist are skipped, so a plugin's repository can leave its tests, docs and flake out of the build.
   Without it, all of `src` is copied.
 - `flakeModules.claudePlugin`: a [flake-parts](https://flake.parts/) module for a plugin's own repository.
   Its `perSystem` option `agent-plugins.claudePlugin` builds the plugin with `mkClaudePlugin` as `packages.<packageName>`, ready for `services.agent-plugins.userPlugins` or `managedPlugins`.
@@ -234,21 +234,14 @@ Claude Code builder details:
 
 ## Checks
 
-`nix flake check` runs the checks in `tests/unit/`, one file per concern, with shared shell in `tests/helpers/helpers.sh`:
+`nix flake check` runs the aggregator checks in `tests/unit/`, one file per concern, sharing shell assertions from `agent-plugins-nix`'s `tests/helpers/helpers.sh` (upstream builder and module checks live in [`agent-plugins-nix`](https://github.com/nhooey/agent-plugins-nix)):
 
 - `agent-plugins-nix-reexports`: every `lib` builder, `flakeModules` entry, `homeManagerModules.default` and `darwinModules.default` from `agent-plugins-nix` is re-exported here.
-- `vendored-plugins`: each plugin's name, version and derivation name come from its manifest, Safety Net's hook runs the pinned node, and `excludeSkills` removes exactly the skill it names.
-- `first-party-plugins`: each passed-through hooks plugin is named by its manifest, and holds every script its `hooks.json` runs; `agentree-statusline`, `claffeinate`, `terminal-width` and `nix-devshell-cached-exports` are named by their manifests, hold only the paths their `include` lists, and hold every module their `hooks.json` registers and every script it runs; `claffeinate`'s scripts put the pinned `jq` on their PATH, and `nix-devshell-cached-exports`' hooks run the pinned command with none on PATH.
+- `vendored-plugins`: each plugin's name, version and derivation name come from its manifest, each carries `lib/hook-mode.sh` with pinned `jq`, Safety Net's hook runs the pinned node, and `excludeSkills` removes exactly the skill it names.
+- `first-party-plugins`: each passed-through hooks plugin is named by its manifest, and holds every script its `hooks.json` runs; `agentree-statusline`, `claffeinate`, `terminal-width` and `nix-devshell-cached-exports` are named by their manifests, carry `lib/hook-mode.sh` with pinned `jq`, hold only the paths their `include` lists, preserve their modules and executable bits in a marketplace copy, and hold every module their `hooks.json` registers and every script it runs; `claffeinate`'s scripts put the pinned `jq` on their PATH, and `nix-devshell-cached-exports`' hooks run the pinned command with none on PATH.
 - `agentelegraph-plugins`: the four passed-through `agentelegraph` packages preserve their `agent-plugins-nix` `passthru` metadata, carry their expected manifests, MCP configs, hooks (pointing at a store `agentelegraph` binary) and skills, and assemble cleanly into `mkMarketplace`, `mkAntigravityPluginDir` and `mkCodexMarketplace`.
-- `exclude-skills-unknown-name`: naming a skill the plugin lacks fails the build.
+- `git-push-force-safely-hooks`: the passed-through global `core.hooksPath` package matches `git-skills`, keeps every hook executable, and forwards repository-local `pre-commit` and `commit-msg` hooks.
 - `mk-claude-plugin-include`: `include` copies only the paths it lists, skips those the plugin lacks, and still adds the hook-mode helper; without it, the whole source is copied.
-- `claude-plugin-flake-module`: `flakeModules.claudePlugin`, in minimal flake-parts consumers, builds `packages.plugin` with the default `include`, puts a file `postPatch` writes in the package, adds the `plugin-build` command only when devshell's flake module is imported, and adds nothing when disabled.
-- `marketplace`: `mkMarketplace` lists each plugin's name, source and version, and links each to its build.
-- `safety-net-home`: `mkSafetyNetHome` writes `rule.json`, with any transparent wrappers, and each rulebook as a regular file.
 - `cc-safety-net-hook`: the hook, run the way Claude Code runs it, denies a rule from `safetyNetRulebooks.git-avoid-sweeping-operations`, one from `git-avoid-sweeping-operations-with-exclusions`, rules from rulebooks written in the check, and a built-in rule, each by name; denies `nix develop --command op item get X --format json` with `nix` as a transparent wrapper; and allows `git status` and `op item list --format json`.
 - `safety-net-rulebooks`: each rulebook in `safetyNetRulebooks`, `git-avoid-sweeping-operations`, `git-avoid-sweeping-operations-with-exclusions` and `shell-hygiene`, passes its own `tests` fixtures through the hook, with `nix` as a transparent wrapper: a `blocked` fixture is denied by its own rule, an `allowed` one isn't denied, and every rule has a `blocked` fixture.
-- `darwin-module`: the nix-darwin module, evaluated on its own, writes a drop-in whose generated marketplace lists `managedPlugins` and `userPlugins` and which enables only `managedPlugins`, points `CC_SAFETY_NET_HOME` at the rulebooks and the transparent wrappers, points `AGENT_HOOK_MODES` at `hook-modes.json` and merges `extraSettings`; disabled, it writes nothing.
-  The old `plugins` name still sets `managedPlugins`, with a warning, and merges with it; with only `userPlugins`, nothing is enabled and the marketplace is still registered.
-  A plugin name listed twice, in one list or across both, fails an assertion, and so does a user plugin set in `extraSettings.enabledPlugins`.
-- `hook-mode`: a test plugin's hook (`tests/fixtures/hook-mode-plugin`), run with the `AGENT_HOOK_MODES` the module writes, denies at `deny`, adds context at `remind` and is silent at `off`; with no `hookModes`, no file, or a name or value the file lacks, every hook reports `remind`; and every plugin `mkClaudePlugin` builds here carries the helper.
 - `formatting`: fails if `nix fmt` (treefmt running `nixfmt` and `markdown-sentence-per-line`) would change a file.
