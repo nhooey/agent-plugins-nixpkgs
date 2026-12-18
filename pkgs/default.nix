@@ -82,10 +82,9 @@ in
   # The agent tree status line: the session and its subagents as a live tree above the prompt.
   # Built here from its repository's plugin/ folder, whose own `plugin` package lacks the
   # passthru the module reads. `include` copies only what the engine loads, leaving out its
-  # tests, tools and npm files, and needs `src` as a path: a flake input's outPath is a store
-  # path string, so it's made a path, which reads the files the lock already fetched.
+  # tests, tools and npm files.
   agentree-statusline = mkClaudePlugin {
-    src = /. + builtins.unsafeDiscardStringContext "${inputs.agentree-statusline-src}/plugin";
+    src = "${inputs.agentree-statusline-src}/plugin";
     include = [
       ".claude-plugin/plugin.json"
       "defaults"
@@ -98,7 +97,7 @@ in
   # Tells the model the terminal's width when it changes: one mod module, and its state types,
   # built from agentree-statusline's terminal-width/ folder.
   terminal-width = mkClaudePlugin {
-    src = /. + builtins.unsafeDiscardStringContext "${inputs.agentree-statusline-src}/terminal-width";
+    src = "${inputs.agentree-statusline-src}/terminal-width";
     include = [
       ".claude-plugin/plugin.json"
       "hooks"
@@ -116,7 +115,7 @@ in
   # needs to read its payload for the subagent and shell holds and the command needs for
   # --json, isn't on every Mac, so both put the pinned one first on their PATH.
   claffeinate = mkClaudePlugin {
-    src = /. + builtins.unsafeDiscardStringContext "${inputs.claffeinate-src}";
+    src = inputs.claffeinate-src;
     include = [
       ".claude-plugin/plugin.json"
       "bin"
@@ -140,11 +139,11 @@ in
   # package's pinned tools, and Claude Code would put it on the Bash tool's PATH.
   nix-devshell-cached-exports =
     let
-      src = "${inputs.nix-devshell-cached-exports-src}";
+      src = inputs.nix-devshell-cached-exports-src;
       exe = lib.getExe (pkgs.callPackage "${src}/package.nix" { });
     in
     mkClaudePlugin {
-      src = /. + builtins.unsafeDiscardStringContext src;
+      inherit src;
       include = [
         ".claude-plugin/plugin.json"
         "agents"

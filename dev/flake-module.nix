@@ -39,7 +39,6 @@
       # treefmt-nix via nix-dev-modules.
       checks = import ../tests {
         inherit self pkgs;
-        inherit (inputs) devshell;
       };
     };
 }

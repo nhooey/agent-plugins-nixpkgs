@@ -41,6 +41,8 @@ pkgs.runCommand "check-vendored-plugins" { nativeBuildInputs = [ pkgs.jq ]; } ''
     test "${e.drv.claudePluginName}" = "${e.name}" || fail "claudePluginName of ${e.drv} is ${e.drv.claudePluginName}"
     assert_json $m '.version == "${e.drv.version}"' "passthru version of ${e.drv} matches its manifest"
     test "${e.drv.name}" = "claude-plugin-${e.name}-${e.drv.version}" || fail "derivation name ${e.drv.name}"
+    test -f ${e.drv}/lib/hook-mode.sh || fail "${e.drv} lacks lib/hook-mode.sh"
+    if grep -q '@jq@' ${e.drv}/lib/hook-mode.sh; then fail "${e.drv}/lib/hook-mode.sh still holds @jq@"; fi
   '') expected}
 
   # postPatch pointed the hook at the store's node, not whatever node is on PATH.

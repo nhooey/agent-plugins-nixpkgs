@@ -89,6 +89,16 @@ let
     name = "git-worktree-manager-check";
     plugins = [ p.git-worktree-manager-antigravity ];
   };
+  firstPartyMarket = self.lib.mkMarketplace pkgs {
+    name = "first-party-check";
+    owner = "nix";
+    plugins = [
+      p.agentree-statusline
+      p.claffeinate
+      p.terminal-width
+      p.nix-devshell-cached-exports
+    ];
+  };
 in
 assert lib.assertMsg
   (p.git-worktree-manager-antigravity.antigravityPluginName == "git-worktree-manager")
@@ -129,6 +139,8 @@ pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; }
   # The listed paths and the hook-mode helper, without plugin/'s tests, tools and npm files.
   test "$(ls -A $a | sort | tr '\n' ' ')" = ".claude-plugin defaults hooks lib src types " \
     || fail "top level of agentree-statusline: $(ls -A $a)"
+  test -f $a/lib/hook-mode.sh || fail "$a lacks lib/hook-mode.sh"
+  if grep -q '@jq@' $a/lib/hook-mode.sh; then fail "$a/lib/hook-mode.sh still holds @jq@"; fi
   modules=$(jq -r '.modules[]' $a/hooks/hooks.json)
   test -n "$modules" || fail "agentree-statusline's hooks.json registers no module"
   while IFS= read -r module; do
@@ -155,6 +167,8 @@ pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; }
     test "${e.drv.name}" = "claude-plugin-${e.name}-${e.drv.version}" || fail "derivation name ${e.drv.name}"
     test "$(ls -A $d | sort | tr '\n' ' ')" = "${lib.concatStringsSep " " e.top} " \
       || fail "top level of ${e.name}: $(ls -A $d)"
+    test -f $d/lib/hook-mode.sh || fail "$d lacks lib/hook-mode.sh"
+    if grep -q '@jq@' $d/lib/hook-mode.sh; then fail "$d/lib/hook-mode.sh still holds @jq@"; fi
 
     # Every path a hook command reaches through ''${CLAUDE_PLUGIN_ROOT}: a file when bash runs
     # it, an executable when the command runs it directly.
@@ -217,6 +231,20 @@ pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; }
   test "$(grep -cF 'command -v ${ndceExe} ' env-file)" -ge 1 \
     && grep -qF '"$(${ndceExe} ' env-file \
     || fail "session-start's CLAUDE_ENV_FILE lines don't name the pinned command: $(cat env-file)"
+
+  # Each module the mods' hooks.json registers is in the marketplace copy, and executable bits
+  # survive marketplace assembly for claffeinate's command and nix-devshell-cached-exports' hooks.
+  for mod in agentree-statusline terminal-width; do
+    hooks=${firstPartyMarket}/$mod/hooks
+    modules=$(jq -r '.modules[]' $hooks/hooks.json)
+    test -n "$modules" || fail "$mod marketplace copy registers no module"
+    while IFS= read -r module; do
+      test -f "$hooks/$module" || fail "$mod marketplace copy lacks hooks/$module"
+    done <<< "$modules"
+  done
+  for f in claffeinate/bin/claffeinate nix-devshell-cached-exports/hooks/{session-start,subagent-start,pre-tool-use}.sh; do
+    test -x "${firstPartyMarket}/$f" || fail "$f isn't executable in the marketplace"
+  done
 
   # git-worktree-manager Antigravity plugin
   test -f ${p.git-worktree-manager-antigravity}/plugin.json \
