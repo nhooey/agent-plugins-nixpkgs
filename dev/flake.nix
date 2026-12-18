@@ -42,12 +42,12 @@
       };
     };
 
-    declarative-plans = {
-      url = "github:nhooey/declarative-plans";
+    nix-dev-modules = {
+      url = "github:nhooey/nix-dev-modules";
       inputs = {
         nixpkgs.follows = "dev-nixpkgs";
-        systems.follows = "dev-systems";
         flake-parts.follows = "dev-flake-parts";
+        systems.follows = "dev-systems";
       };
     };
   };

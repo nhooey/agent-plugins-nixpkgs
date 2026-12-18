@@ -7,22 +7,19 @@
   imports = [
     inputs.devshell.flakeModule
     inputs.treefmt-nix.flakeModule
+    inputs.nix-dev-modules.flakeModules.treefmt-presets
   ];
 
   perSystem =
     { pkgs, system, ... }:
     let
       markdownSentencePerLine = inputs.document-skills.packages.${system}.markdown-sentence-per-line;
-      plansPkg = inputs.declarative-plans.packages.${system}.plans;
     in
     {
-      treefmt = {
-        projectRootFile = "flake.nix";
-        programs.nixfmt.enable = true;
-        settings.formatter.markdown-sentence-per-line = {
-          command = pkgs.lib.getExe markdownSentencePerLine;
-          includes = [ "*.md" ];
-        };
+      nixDevModules.treefmtPresets = {
+        enable = true;
+        markdown = false;
+        markdownSentencePerLinePkg = markdownSentencePerLine;
       };
 
       # The dev shell: `menu` lists its commands.
@@ -34,48 +31,15 @@
         '';
         packages = [
           pkgs.nixfmt
-          plansPkg
           markdownSentencePerLine
         ];
       };
 
       # Behaviour checks live in tests/unit/, one file per concern; formatting is wired by
-      # treefmt-nix, and plan graph validation runs via declarative-plans.
-      checks =
-        (import ../tests {
-          inherit self pkgs;
-          inherit (inputs) devshell;
-        })
-        // {
-          plans =
-            pkgs.runCommand "plans-check"
-              {
-                src = pkgs.lib.fileset.toSource {
-                  root = ../.;
-                  fileset = pkgs.lib.fileset.unions (
-                    map pkgs.lib.fileset.maybeMissing [
-                      ../plans
-                      ../.agents/skills/software-design-declarative-plan-graph.preferences.md
-                    ]
-                  );
-                };
-                nativeBuildInputs = [
-                  plansPkg
-                  pkgs.jq
-                ];
-              }
-              ''
-                set -euo pipefail
-                if [ ! -d "$src/plans" ] && [ ! -f "$src/.agents/skills/software-design-declarative-plan-graph.preferences.md" ]; then
-                  echo "No plans directory present; skipping plans check."
-                  touch "$out"
-                  exit 0
-                fi
-                out_json=$(plans -C "$src" check --json)
-                echo "$out_json"
-                jq -e '.ok == true and (.errors | length == 0) and (.warnings | length == 0)' <<<"$out_json" >/dev/null
-                touch "$out"
-              '';
-        };
+      # treefmt-nix via nix-dev-modules.
+      checks = import ../tests {
+        inherit self pkgs;
+        inherit (inputs) devshell;
+      };
     };
 }

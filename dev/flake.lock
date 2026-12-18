@@ -32,32 +32,6 @@
         "type": "github"
       }
     },
-    "declarative-plans": {
-      "inputs": {
-        "flake-parts": [
-          "dev-flake-parts"
-        ],
-        "nixpkgs": [
-          "dev-nixpkgs"
-        ],
-        "systems": [
-          "dev-systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797614471,
-        "narHash": "sha256-1aqo6T7qBmFtNv89lTngD0Qil/Yv9VMwdJBuSpGSTZU=",
-        "owner": "nhooey",
-        "repo": "declarative-plans",
-        "rev": "98bc0a50373bf66487f56b23f37422d6fd15e322",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "repo": "declarative-plans",
-        "type": "github"
-      }
-    },
     "dev-flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -160,14 +134,40 @@
         "type": "github"
       }
     },
+    "nix-dev-modules": {
+      "inputs": {
+        "flake-parts": [
+          "dev-flake-parts"
+        ],
+        "nixpkgs": [
+          "dev-nixpkgs"
+        ],
+        "systems": [
+          "dev-systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797620287,
+        "narHash": "sha256-h67v6z/oNSXMPCwgWNayF0biBtmWphMgFlH26HfFHZo=",
+        "owner": "nhooey",
+        "repo": "nix-dev-modules",
+        "rev": "0a4d23fc54916d6eb9068093dcdee669e0ee0665",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "nix-dev-modules",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
-        "declarative-plans": "declarative-plans",
         "dev-flake-parts": "dev-flake-parts",
         "dev-nixpkgs": "dev-nixpkgs",
         "dev-systems": "dev-systems",
         "devshell": "devshell",
         "document-skills": "document-skills",
+        "nix-dev-modules": "nix-dev-modules",
         "treefmt-nix": "treefmt-nix"
       }
     },
