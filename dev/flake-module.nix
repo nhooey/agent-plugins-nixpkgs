@@ -22,6 +22,10 @@
         markdownSentencePerLinePkg = markdownSentencePerLine;
       };
 
+      # Exclude npins-generated boilerplate so `npins init` / `npins upgrade`
+      # does not conflict with nixfmt or nixf-diagnose.
+      treefmt.settings.global.excludes = [ "npins/default.nix" ];
+
       # The dev shell: `menu` lists its commands.
       devshells.default = {
         name = "agent-plugins-nixpkgs";
@@ -31,7 +35,17 @@
         '';
         packages = [
           pkgs.nixfmt
+          pkgs.npins
           markdownSentencePerLine
+        ];
+        commands = [
+          # maintenance
+          {
+            category = "maintenance";
+            name = "update-sources";
+            help = "Update vendored third-party plugin pins in npins/sources.json";
+            command = ''exec npins --directory "$PRJ_ROOT/npins" update "$@"'';
+          }
         ];
       };
 

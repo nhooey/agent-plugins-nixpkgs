@@ -31,13 +31,10 @@
         nixpkgs.follows = "dev-nixpkgs";
         systems.follows = "dev-systems";
         flake-parts.follows = "dev-flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.inputs = {
           nixpkgs.follows = "dev-nixpkgs";
           systems.follows = "dev-systems";
           flake-parts.follows = "dev-flake-parts";
-          treefmt-nix.follows = "treefmt-nix";
-          devshell.follows = "devshell";
         };
       };
     };

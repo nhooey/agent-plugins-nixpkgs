@@ -7,6 +7,7 @@
 }:
 let
   p = self.packages.${pkgs.stdenv.hostPlatform.system};
+  sources = import ../../npins;
   trimmed = p.superpowers.override { excludeSkills = [ "diagnosing-superpowers" ]; };
   # package, the name its manifest must give, and the passthru mkClaudePlugin set from it.
   expected = [
@@ -52,7 +53,7 @@ pkgs.runCommand "check-vendored-plugins" { nativeBuildInputs = [ pkgs.jq ]; } ''
 
   # Without excludeSkills every upstream skill is kept; with it, the named skill goes and every
   # other one stays. Compared with the source, so a build that drops extra skills can't pass.
-  upstream=$(ls ${self.inputs.superpowers-src}/skills)
+  upstream=$(ls ${sources.superpowers}/skills)
   test "$(ls ${p.superpowers}/skills)" = "$upstream" || fail "superpowers skills differ from upstream"
   echo "$upstream" | grep -qx diagnosing-superpowers || fail "upstream no longer has diagnosing-superpowers; pick another skill to exclude"
   assert_missing ${trimmed}/skills/diagnosing-superpowers "excluded skill"
