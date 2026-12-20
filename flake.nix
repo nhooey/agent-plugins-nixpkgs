@@ -2,15 +2,15 @@
   description = "agent-plugins-nixpkgs: AI coding agent plugins packaged with Nix, backed by agent-plugins-nix";
 
   # Two kinds of plugin packages, as in agent-skills-nixpkgs:
-  # 1. VENDORED third-party plugins: upstream ships no Nix package, so pkgs/ builds them from the
-  #    `flake = false` *-src inputs below.
+  # 1. VENDORED third-party plugins: upstream ships no Nix package, so pkgs/ builds them from
+  #    sources pinned in npins/sources.json (kept out of flake.lock).
   # 2. FIRST-PARTY plugins: a repository that exports its plugin as a flake package of its own
   #    is taken as an input and passed through: coding-agent-skills and git-skills as their
   #    `hooks-plugin` packages, git-worktree-manager as its `hooks-plugin` and `antigravity-plugin`
   #    packages, and agentelegraph as its multi-runtime plugin packages.
   #    agentree-statusline, claffeinate, terminal-width and nix-devshell-cached-exports are the
   #    exception: their flakes export no plugin package with the passthru the module reads, so
-  #    pkgs/ builds them from `flake = false` *-src inputs, as it does the vendored plugins.
+  #    pkgs/ builds them from `flake = false` *-src inputs.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     systems.url = "github:nix-systems/default";
@@ -28,20 +28,6 @@
       };
     };
 
-    # ---- vendored third-party sources ----
-    # No rev in the URL: flake.lock pins it. Update with `nix flake update cc-safety-net-src`.
-    cc-safety-net-src = {
-      url = "github:kenryu42/cc-safety-net/plugin";
-      flake = false;
-    };
-    superpowers-src = {
-      url = "github:obra/superpowers";
-      flake = false;
-    };
-    trailofbits-skills-src = {
-      url = "github:trailofbits/skills";
-      flake = false;
-    };
     # ---- first-party plugin repositories ----
     # On their default branches. Flakes for their `hooks-plugin` or `plugin` packages (packages
     # below), except the *-src ones, plain sources pkgs/ builds with mkClaudePlugin.
@@ -56,9 +42,7 @@
         agent-skills-nix.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
-          devshell.follows = "coding-agent-skills/devshell";
         };
-        document-skills.inputs.devshell.follows = "coding-agent-skills/devshell";
       };
     };
     git-skills = {
@@ -89,8 +73,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         cli-plugins.follows = "agentelegraph/cli-plugins";
-        devshell.follows = "coding-agent-skills/devshell";
-        treefmt-nix.follows = "coding-agent-skills/treefmt-nix";
       };
     };
     # Local Streamable HTTP MCP broker for peer-to-peer messaging across agent sessions,

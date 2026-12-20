@@ -1,0 +1,44 @@
+{
+  "pins": {
+    "cc-safety-net": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "kenryu42",
+        "repo": "cc-safety-net"
+      },
+      "branch": "plugin",
+      "submodules": false,
+      "revision": "7d94f342c2c2a1d42299d26c060eac8c651b07c0",
+      "url": "https://github.com/kenryu42/cc-safety-net/archive/7d94f342c2c2a1d42299d26c060eac8c651b07c0.tar.gz",
+      "hash": "sha256-OdAUAfHcnUI4OyF4ixUni26Cw1n2XbJ7o7nrMr4teCU="
+    },
+    "superpowers": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "obra",
+        "repo": "superpowers"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "url": "https://github.com/obra/superpowers/archive/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b.tar.gz",
+      "hash": "sha256-9+69YEdjdaDu5sWTyAbufSVcZgGD7h6wAq4nUVY2syE="
+    },
+    "trailofbits-skills": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "trailofbits",
+        "repo": "skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "2be6433b39e009cd2b6fd3be1895f6b1faa5af9a",
+      "url": "https://github.com/trailofbits/skills/archive/2be6433b39e009cd2b6fd3be1895f6b1faa5af9a.tar.gz",
+      "hash": "sha256-vQiXAEv3+VsLweirfFaN1nD/PWuiDOlT5LeSLwIa304="
+    }
+  },
+  "version": 8
+}

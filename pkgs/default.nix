@@ -1,6 +1,6 @@
 # Vendored third-party plugins: upstream ships no Nix package, so they're built here from the
-# `flake = false` *-src inputs that flake.lock pins. First-party plugins, at the end, are passed
-# through from their repositories' flakes, except those built here from their own *-src inputs.
+# sources pinned in npins/sources.json. First-party plugins, at the end, are passed through from
+# their repositories' flakes, except those built here from their own *-src flake inputs.
 {
   pkgs,
   inputs,
@@ -8,14 +8,15 @@
 }:
 let
   inherit (pkgs) lib;
+  sources = import ../npins;
   mkClaudePlugin = pluginLib.mkClaudePlugin pkgs;
 in
 {
   # CC Safety Net blocks destructive shell commands and secret reads before Claude runs them.
   # Its own marketplace (kenryu42/cc-marketplace) follows the moving `plugin` branch; this
-  # build changes only when flake.lock's cc-safety-net-src does.
+  # build changes only when npins/sources.json's cc-safety-net pin does.
   cc-safety-net = mkClaudePlugin {
-    src = inputs.cc-safety-net-src;
+    src = sources.cc-safety-net;
     # Run the hook with this node rather than whatever `node` is first on PATH.
     postPatch = ''
       substituteInPlace hooks/hooks.json --replace-fail '"node ' '"${pkgs.nodejs}/bin/node '
@@ -26,7 +27,7 @@ in
   # SessionStart hook that injects its `using-superpowers` skill. Its brainstorming server
   # fetches a logo from primeradiant.com unless SUPERPOWERS_DISABLE_TELEMETRY=1 is set where
   # Claude Code runs. Drop skills with `.override { excludeSkills = [ … ]; }`.
-  superpowers = mkClaudePlugin { src = inputs.superpowers-src; };
+  superpowers = mkClaudePlugin { src = sources.superpowers; };
 }
 # Trail of Bits plugins, each its own plugin under plugins/<name>/ of trailofbits/skills,
 # packaged as trailofbits-<name>. None of these has hooks.
@@ -34,7 +35,7 @@ in
   map
     (name: {
       name = "trailofbits-${name}";
-      value = mkClaudePlugin { src = "${inputs.trailofbits-skills-src}/plugins/${name}"; };
+      value = mkClaudePlugin { src = "${sources.trailofbits-skills}/plugins/${name}"; };
     })
     [
       # Fail-open, fallback-secret, weak-crypto and debug-feature audit (/insecure-defaults:audit).

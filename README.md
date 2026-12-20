@@ -16,8 +16,8 @@ Its sibling for skills is [`agent-skills-nixpkgs`](https://github.com/nhooey/age
 | `trailofbits-sharp-edges`              | [sharp-edges](https://github.com/trailofbits/skills/tree/main/plugins/sharp-edges): reviews API misuse and footguns, with per-language references.                                                                      |
 | `trailofbits-spec-to-code-compliance`  | [spec-to-code-compliance](https://github.com/trailofbits/skills/tree/main/plugins/spec-to-code-compliance): checks an implementation against its spec.                                                                  |
 
-Vendored plugins come from `flake = false` inputs, so `flake.lock` pins them.
-Update one with `nix flake update cc-safety-net-src`, or all of them with `nix flake update`.
+Vendored plugins come from pins in `npins/sources.json`, keeping third-party sources out of `flake.lock`.
+Update one with `npins update cc-safety-net` (or `update-sources cc-safety-net` in the dev shell), or all of them with `npins update`.
 
 To load a plugin without some of its skills, override it:
 
@@ -230,7 +230,7 @@ Claude Code builder details:
 
 ## Dev shell
 
-`nix develop` enters a [numtide devshell](https://github.com/numtide/devshell) with `nixfmt`, `plans` and `markdown-sentence-per-line`; `menu` lists its commands.
+`nix develop` enters a [numtide devshell](https://github.com/numtide/devshell) with `nixfmt`, `npins` and `markdown-sentence-per-line`; `menu` lists its commands (including `update-sources` for `npins/sources.json`).
 
 ## Checks
 
