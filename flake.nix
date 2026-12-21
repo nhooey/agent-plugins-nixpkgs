@@ -88,8 +88,9 @@
         agent-plugins-nix.follows = "agent-plugins-nix";
       };
     };
-    # The agent tree status line and terminal-width mods, built in pkgs/ from the plugin/
-    # and terminal-width/ folders with lib.mkClaudePlugin, for the passthru the module reads.
+    # The agent tree status line and terminal-width mods, built in pkgs/ from
+    # plugins/agentree-statusline/ and plugins/terminal-width/ with lib.mkClaudePlugin,
+    # for the passthru the module reads.
     # A plain source: its flake's dev-shell inputs aren't needed here.
     agentree-statusline-src = {
       url = "github:nhooey/agentree-statusline";
