@@ -81,11 +81,11 @@ in
 // {
 
   # The agent tree status line: the session and its subagents as a live tree above the prompt.
-  # Built here from its repository's plugin/ folder, whose own `plugin` package lacks the
-  # passthru the module reads. `include` copies only what the engine loads, leaving out its
-  # tests, tools and npm files.
+  # Built here from its repository's plugins/agentree-statusline/ folder, whose own `plugin`
+  # package lacks the passthru the module reads. `include` copies only what the engine loads,
+  # leaving out its tests, scripts and npm files.
   agentree-statusline = mkClaudePlugin {
-    src = "${inputs.agentree-statusline-src}/plugin";
+    src = "${inputs.agentree-statusline-src}/plugins/agentree-statusline";
     include = [
       ".claude-plugin/plugin.json"
       "defaults"
@@ -96,9 +96,9 @@ in
   };
 
   # Tells the model the terminal's width when it changes: one mod module, and its state types,
-  # built from agentree-statusline's terminal-width/ folder.
+  # built from agentree-statusline's plugins/terminal-width/ folder.
   terminal-width = mkClaudePlugin {
-    src = "${inputs.agentree-statusline-src}/terminal-width";
+    src = "${inputs.agentree-statusline-src}/plugins/terminal-width";
     include = [
       ".claude-plugin/plugin.json"
       "hooks"
@@ -135,13 +135,13 @@ in
   # Loads the project's Nix devshell into every Bash command, and adds the worktree-worker
   # agent. Upstream, its hooks, and the lines SessionStart writes to CLAUDE_ENV_FILE, call the
   # `nix-devshell-cached-exports` command by name, installed on its own; here each call names
-  # the command built from the same pin by the repository's package.nix, so the plugin works
-  # without it on PATH. bin/ and share/ are left out: the unwrapped script there lacks the
-  # package's pinned tools, and Claude Code would put it on the Bash tool's PATH.
+  # the command built from the same pin by the repository's pkgs/nix-devshell-cached-exports,
+  # so the plugin works without it on PATH. bin/ and share/ are left out: the unwrapped script
+  # there lacks the package's pinned tools, and Claude Code would put it on the Bash tool's PATH.
   nix-devshell-cached-exports =
     let
       src = inputs.nix-devshell-cached-exports-src;
-      exe = lib.getExe (pkgs.callPackage "${src}/package.nix" { });
+      exe = lib.getExe (pkgs.callPackage "${src}/pkgs/nix-devshell-cached-exports" { });
     in
     mkClaudePlugin {
       inherit src;

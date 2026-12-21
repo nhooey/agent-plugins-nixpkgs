@@ -2,10 +2,10 @@
 # manifest, carries the passthru mkMarketplace reads, and holds every script or binary its
 # hooks.json runs as `bash "${CLAUDE_PLUGIN_ROOT}/scripts/<name>"` or
 # `"${CLAUDE_PLUGIN_ROOT}/bin/<name>"`.
-# agentree-statusline and terminal-width, built here from agentree-statusline's plugin/ and
-# terminal-width/ folders, are named by their manifests too, hold only the paths their `include`
-# lists, every module their hooks.json registers and every file their relative imports name, and
-# the files the engine reads at run time.
+# agentree-statusline and terminal-width, built here from agentree-statusline's
+# plugins/agentree-statusline/ and plugins/terminal-width/ folders, are named by their manifests
+# too, hold only the paths their `include` lists, every module their hooks.json registers and every
+# file their relative imports name, and the files the engine reads at run time.
 # claffeinate and nix-devshell-cached-exports, built here from repositories whose root is the
 # plugin, are each named by their manifest, hold only the paths their `include` lists, every path
 # their hooks.json reaches through ${CLAUDE_PLUGIN_ROOT}, every module it registers and every
@@ -83,7 +83,8 @@ let
   ndce = p.nix-devshell-cached-exports;
   # The same derivation pkgs/ builds the plugin's hooks against.
   ndceExe = lib.getExe (
-    pkgs.callPackage "${self.inputs.nix-devshell-cached-exports-src}/package.nix" { }
+    pkgs.callPackage "${self.inputs.nix-devshell-cached-exports-src}/pkgs/nix-devshell-cached-exports"
+      { }
   );
   gwmAntigravityDir = self.lib.mkAntigravityPluginDir pkgs {
     name = "git-worktree-manager-check";
