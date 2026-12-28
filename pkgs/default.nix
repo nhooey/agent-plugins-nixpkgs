@@ -23,11 +23,79 @@ in
     '';
   };
 
+  # Native Antigravity variant of CC Safety Net: uses upstream's built-in `--agy-cli` PreToolUse
+  # adapter with pinned `node`, a root `hooks.json` named hook group, and `assets/logo.svg`.
+  # Drop skills with `.override { excludeSkills = [ … ]; }`.
+  cc-safety-net-antigravity = lib.makeOverridable (
+    {
+      excludeSkills ? [ ],
+    }:
+    let
+      upstreamManifest = lib.importJSON "${sources.cc-safety-net}/.claude-plugin/plugin.json";
+      hooksJson = pkgs.replaceVars ./cc-safety-net-antigravity/hooks.json {
+        node = "${pkgs.nodejs}/bin/node";
+      };
+    in
+    pkgs.runCommand "antigravity-plugin-${upstreamManifest.name}-${upstreamManifest.version}"
+      {
+        nativeBuildInputs = [ pkgs.jq ];
+        passthru = {
+          antigravityPluginName = upstreamManifest.name;
+          inherit (upstreamManifest) version;
+        };
+      }
+      ''
+        mkdir -p $out/assets
+        jq -f ${./cc-safety-net-antigravity/manifest.jq} \
+          ${sources.cc-safety-net}/.claude-plugin/plugin.json > $out/plugin.json
+        cp ${hooksJson} $out/hooks.json
+        cp ${sources.cc-safety-net}/assets/logo.svg $out/assets/logo.svg
+        cp -r ${sources.cc-safety-net}/dist $out/dist
+        cp -r ${sources.cc-safety-net}/skills $out/skills
+        chmod -R u+w $out
+        cd $out
+        bash ${./lib/exclude-skills.sh} ${lib.escapeShellArgs excludeSkills}
+        jq empty plugin.json
+        jq -e 'type == "object" and (has("hooks") | not)' hooks.json >/dev/null
+      ''
+  ) { };
+
   # superpowers: brainstorming, planning, TDD, debugging and review workflows, with a
   # SessionStart hook that injects its `using-superpowers` skill. Its brainstorming server
   # fetches a logo from primeradiant.com unless SUPERPOWERS_DISABLE_TELEMETRY=1 is set where
   # Claude Code runs. Drop skills with `.override { excludeSkills = [ … ]; }`.
   superpowers = mkClaudePlugin { src = sources.superpowers; };
+
+  # Native Antigravity variant of superpowers: ships upstream's `.antigravity-plugin/plugin.json`,
+  # logo, and skills without Claude/Gemini root files (`AGENTS.md`, `GEMINI.md`, `hooks/hooks.json`)
+  # that Antigravity's strict validator flags as unloaded. Drop skills with
+  # `.override { excludeSkills = [ … ]; }`.
+  superpowers-antigravity = lib.makeOverridable (
+    {
+      excludeSkills ? [ ],
+    }:
+    let
+      manifest = lib.importJSON "${sources.superpowers}/.antigravity-plugin/plugin.json";
+    in
+    pkgs.runCommand "antigravity-plugin-${manifest.name}-${manifest.version}"
+      {
+        nativeBuildInputs = [ pkgs.jq ];
+        passthru = {
+          antigravityPluginName = manifest.name;
+          inherit (manifest) version;
+        };
+      }
+      ''
+        mkdir -p $out/.antigravity-plugin $out/assets
+        cp ${sources.superpowers}/.antigravity-plugin/plugin.json $out/.antigravity-plugin/plugin.json
+        cp ${sources.superpowers}/assets/antigravity-logo.png $out/assets/antigravity-logo.png
+        cp -r ${sources.superpowers}/skills $out/skills
+        chmod -R u+w $out
+        cd $out
+        bash ${./lib/exclude-skills.sh} ${lib.escapeShellArgs excludeSkills}
+        jq empty .antigravity-plugin/plugin.json
+      ''
+  ) { };
 }
 # Trail of Bits plugins, each its own plugin under plugins/<name>/ of trailofbits/skills,
 # packaged as trailofbits-<name>. None of these has hooks.

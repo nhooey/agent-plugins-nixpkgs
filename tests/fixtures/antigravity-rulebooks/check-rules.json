@@ -1,0 +1,19 @@
+{
+  "rulebook_version": 1,
+  "name": "check-rules",
+  "version": "1.0.0",
+  "allowed_commands": [
+    "git"
+  ],
+  "rules": [
+    {
+      "name": "block-git-describe-dirty",
+      "command": "git",
+      "subcommand": "describe",
+      "block_args": [
+        "--dirty"
+      ],
+      "reason": "check"
+    }
+  ]
+}

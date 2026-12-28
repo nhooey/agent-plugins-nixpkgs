@@ -1,0 +1,11 @@
+{
+  "hookEventName": "PreToolUse",
+  "cwd": "/tmp",
+  "toolCall": {
+    "id": "check-2",
+    "name": "read_file",
+    "args": {
+      "Path": "/tmp/project/.env"
+    }
+  }
+}
