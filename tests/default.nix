@@ -14,6 +14,7 @@ in
 {
   agent-plugins-nix-reexports = import ./unit/agent-plugins-nix-reexports.nix args;
   vendored-plugins = import ./unit/vendored-plugins.nix args;
+  antigravity-vendored-plugins = import ./unit/antigravity-vendored-plugins.nix args;
   first-party-plugins = import ./unit/first-party-plugins.nix args;
   agentelegraph-plugins = import ./unit/agentelegraph-plugins.nix args;
   git-push-force-safely-hooks = import ./unit/git-push-force-safely-hooks.nix args;

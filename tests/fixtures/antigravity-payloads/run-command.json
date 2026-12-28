@@ -1,0 +1,11 @@
+{
+  "hookEventName": "PreToolUse",
+  "cwd": "/tmp",
+  "toolCall": {
+    "id": "check-1",
+    "name": "run_command",
+    "args": {
+      "CommandLine": ""
+    }
+  }
+}
