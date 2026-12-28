@@ -69,11 +69,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798451283,
-        "narHash": "sha256-P8uX10AV7HckRaH9qku1j2MqBsXwKupzP0e5wcYNYFA=",
+        "lastModified": 1798465308,
+        "narHash": "sha256-SySS1roctD6MAn5P/PWP3IUekj9wxPujqsk/K6Qa2gg=",
         "owner": "nhooey",
         "repo": "agentelegraph",
-        "rev": "20df4f2d33ad22c6b4a9c2f99b9bff9fd5bb8395",
+        "rev": "25526f866b48259a8e274d8a018475eceabff39e",
         "type": "github"
       },
       "original": {
@@ -164,11 +164,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797796830,
-        "narHash": "sha256-Cyypmg2hyKBddCLKLioOrq5j0UULuOXOAm2eGH6bNDU=",
+        "lastModified": 1798371677,
+        "narHash": "sha256-zqjoPABs/WlCQVCf5EUCu8gEZUWz3OyZ9W3VlNntouM=",
         "owner": "nhooey",
         "repo": "coding-agent-skills",
-        "rev": "5e9624a6c9277b8f75e8d532f2ed1904d49c9df1",
+        "rev": "380ffabe3860880d5dd2edb7b9b1d75e8a641a77",
         "type": "github"
       },
       "original": {
@@ -258,11 +258,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797679243,
-        "narHash": "sha256-+jmpQedvHzju0Z3lXsvuEF/ghLUHQCAu34x3mBYIHqg=",
+        "lastModified": 1798455766,
+        "narHash": "sha256-doMmxOfcKD3zau602ENDjZcafEadxjI/JhQlQjt2unU=",
         "owner": "nhooey",
         "repo": "git-marshal",
-        "rev": "3a552410f6e12398291a31cee0122fe44b4ab2fe",
+        "rev": "49f6a8dea3dfe47328c74f63c6c61189a0136d11",
         "type": "github"
       },
       "original": {
@@ -295,11 +295,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797808508,
-        "narHash": "sha256-pkfh9BoUf1XoBPTEF7bBAx/8GoLYiN8M95KFLrNsh7E=",
+        "lastModified": 1798465189,
+        "narHash": "sha256-Yhoyqus9elGJrj/eGSO8LdfJWnfM/n2SvezuUwTfud0=",
         "owner": "nhooey",
         "repo": "git-skills",
-        "rev": "84444bbfe1a27da5bd2ea53d72c0c349e6da2b5e",
+        "rev": "cef35e54178c190a9317eeb8087117093e173d30",
         "type": "github"
       },
       "original": {
@@ -324,11 +324,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797676913,
-        "narHash": "sha256-yv4KT9W/KXl2jrWuRjGfxyKMhMArPfIBw/mDHcyShJw=",
+        "lastModified": 1798455591,
+        "narHash": "sha256-WXX+yWJAvloSB3vYqQVHdVh8D59Q0EVHO4M6WI5PgTA=",
         "owner": "nhooey",
         "repo": "git-worktree-manager",
-        "rev": "258a0f20421543279aa24bbb668f40c078aedbbd",
+        "rev": "f671aa6490377ebbb31702425e4f6638aedd816d",
         "type": "github"
       },
       "original": {
@@ -371,11 +371,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
         "type": "github"
       },
       "original": {
@@ -387,11 +387,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
         "type": "github"
       },
       "original": {
@@ -436,11 +436,11 @@
     "shell-skills-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797808553,
-        "narHash": "sha256-hvar3FFPYRgcLjgzP8/lCn03TdVVAXDcfM/1Bs0obZk=",
+        "lastModified": 1798446766,
+        "narHash": "sha256-CKWhsuzXg6VqrU++R47XPZKAzedYp7fVXriQwyUPkp4=",
         "owner": "nhooey",
         "repo": "shell-skills",
-        "rev": "b382c88ec65b519225a6f18db2670bb363dd7c21",
+        "rev": "9988886287d2996bf64cecd797e8203d86cecc28",
         "type": "github"
       },
       "original": {
