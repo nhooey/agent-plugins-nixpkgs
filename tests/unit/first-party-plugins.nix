@@ -91,6 +91,7 @@ let
     plugins = [
       p.coding-agent-skills-antigravity
       p.git-worktree-manager-antigravity
+      p.document-skills-antigravity
     ];
   };
   firstPartyMarket = self.lib.mkMarketplace pkgs {
@@ -110,6 +111,8 @@ assert lib.assertMsg
 assert lib.assertMsg
   (p.git-worktree-manager-antigravity.antigravityPluginName == "git-worktree-manager")
   "git-worktree-manager-antigravity antigravityPluginName mismatch: ${p.git-worktree-manager-antigravity.antigravityPluginName}";
+assert lib.assertMsg (p.document-skills-antigravity.antigravityPluginName == "document-skills")
+  "document-skills-antigravity antigravityPluginName mismatch: ${p.document-skills-antigravity.antigravityPluginName}";
 pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; } ''
   source ${helpers}
 
@@ -278,6 +281,21 @@ pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; }
     || fail "git-worktree-manager-antigravity hooks.json does not reference a store git-worktree-manager binary"
   test -d ${firstPartyAntigravityDir}/git-worktree-manager \
     || fail "mkAntigravityPluginDir did not include git-worktree-manager"
+
+  # document-skills Antigravity plugin
+  test -f ${p.document-skills-antigravity}/plugin.json \
+    || fail "document-skills-antigravity lacks plugin.json"
+  test -f ${p.document-skills-antigravity}/hooks.json \
+    || fail "document-skills-antigravity lacks hooks.json"
+  assert_json ${p.document-skills-antigravity}/plugin.json '.name == "document-skills"' \
+    "document-skills-antigravity manifest name"
+  assert_json ${p.document-skills-antigravity}/hooks.json 'type == "object" and (has("hooks") | not)' \
+    "document-skills-antigravity hooks.json uses named top-level hooks"
+  grep -q '/nix/store/.*-agy-markdown-lint.*/bin/agy-markdown-lint' \
+    ${p.document-skills-antigravity}/hooks.json \
+    || fail "document-skills-antigravity hooks.json does not reference a store agy-markdown-lint binary"
+  test -d ${firstPartyAntigravityDir}/document-skills \
+    || fail "mkAntigravityPluginDir did not include document-skills"
 
   touch $out
 ''
