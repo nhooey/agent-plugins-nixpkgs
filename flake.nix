@@ -7,7 +7,8 @@
   # 2. FIRST-PARTY plugins: a repository that exports its plugin as a flake package of its own
   #    is taken as an input and passed through: git-skills as its `hooks-plugin` package,
   #    coding-agent-skills and git-worktree-manager as their `hooks-plugin` and
-  #    `antigravity-plugin` packages, and agentelegraph as its multi-runtime plugin packages.
+  #    `antigravity-plugin` packages, document-skills as its `antigravity-plugin` package, and
+  #    agentelegraph as its multi-runtime plugin packages.
   #    agentree-statusline, claffeinate, terminal-width and nix-devshell-cached-exports are the
   #    exception: their flakes export no plugin package with the passthru the module reads, so
   #    pkgs/ builds them from `flake = false` *-src inputs.
@@ -129,8 +130,8 @@
       systems = nixpkgs.lib.filter (s: s != "x86_64-darwin") (import inputs.systems);
 
       # Partition development-only outputs (`checks`, `devShells`, `formatter`) into `./dev`,
-      # keeping `devshell`, `treefmt-nix`, `document-skills`, and `nix-dev-modules` out of the
-      # root `flake.lock` for downstream consumers.
+      # keeping `devshell`, `treefmt-nix`, and `nix-dev-modules` out of the root `flake.lock`
+      # for downstream consumers.
       imports = [
         inputs.flake-parts.flakeModules.partitions
       ];

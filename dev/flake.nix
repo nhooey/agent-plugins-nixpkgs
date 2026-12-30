@@ -25,20 +25,6 @@
       inputs.nixpkgs.follows = "dev-nixpkgs";
     };
 
-    document-skills = {
-      url = "github:nhooey/document-skills";
-      inputs = {
-        nixpkgs.follows = "dev-nixpkgs";
-        systems.follows = "dev-systems";
-        flake-parts.follows = "dev-flake-parts";
-        agent-skills-nix.inputs = {
-          nixpkgs.follows = "dev-nixpkgs";
-          systems.follows = "dev-systems";
-          flake-parts.follows = "dev-flake-parts";
-        };
-      };
-    };
-
     nix-dev-modules = {
       url = "github:nhooey/nix-dev-modules";
       inputs = {

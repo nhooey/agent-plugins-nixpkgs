@@ -1,31 +1,5 @@
 {
   "nodes": {
-    "agent-skills-nix": {
-      "inputs": {
-        "flake-parts": [
-          "dev-flake-parts"
-        ],
-        "nixpkgs": [
-          "dev-nixpkgs"
-        ],
-        "systems": [
-          "dev-systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798648741,
-        "narHash": "sha256-LlnqXKLxD+BDGooX7gn21PCQyShmT7ZJpeLnV4EV8CQ=",
-        "owner": "nhooey",
-        "repo": "agent-skills-nix",
-        "rev": "8f268d38a6682f74331204afe0850176754292bd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "repo": "agent-skills-nix",
-        "type": "github"
-      }
-    },
     "clojure-repl-nix": {
       "inputs": {
         "clojure-skills-src": "clojure-skills-src",
@@ -143,34 +117,6 @@
         "type": "github"
       }
     },
-    "document-skills": {
-      "inputs": {
-        "agent-skills-nix": "agent-skills-nix",
-        "flake-parts": [
-          "dev-flake-parts"
-        ],
-        "nixpkgs": [
-          "dev-nixpkgs"
-        ],
-        "systems": [
-          "dev-systems"
-        ],
-        "unicode-cldr": "unicode-cldr"
-      },
-      "locked": {
-        "lastModified": 1798649566,
-        "narHash": "sha256-mOlQcXGVxe+ANpGQyknX2gGgp+NqP1F4Cp727OYLSHs=",
-        "owner": "nhooey",
-        "repo": "document-skills",
-        "rev": "88a32407a90e7c55227aa7872149eddb81d5ab56",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "repo": "document-skills",
-        "type": "github"
-      }
-    },
     "nix-dev-modules": {
       "inputs": {
         "clojure-repl-nix": "clojure-repl-nix",
@@ -226,7 +172,6 @@
         "dev-nixpkgs": "dev-nixpkgs",
         "dev-systems": "dev-systems",
         "devshell": "devshell",
-        "document-skills": "document-skills",
         "nix-dev-modules": "nix-dev-modules",
         "treefmt-nix": "treefmt-nix"
       }
@@ -248,23 +193,6 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "unicode-cldr": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792609603,
-        "narHash": "sha256-dCB1uEV77Zxv1Jk4obMnTsdY84mBC4hFvXRuMjghTbw=",
-        "owner": "unicode-org",
-        "repo": "cldr",
-        "rev": "96e54b273d2da4ec6fbad350ba19ff23fa24a588",
-        "type": "github"
-      },
-      "original": {
-        "owner": "unicode-org",
-        "ref": "release-49",
-        "repo": "cldr",
         "type": "github"
       }
     }
