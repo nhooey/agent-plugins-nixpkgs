@@ -40,11 +40,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798619184,
-        "narHash": "sha256-yCZW20iOLfzna1MWfRxU5hzXlpTM6VPVw6kWXTcQMkw=",
+        "lastModified": 1798648741,
+        "narHash": "sha256-LlnqXKLxD+BDGooX7gn21PCQyShmT7ZJpeLnV4EV8CQ=",
         "owner": "nhooey",
         "repo": "agent-skills-nix",
-        "rev": "24584b7e83a5d8e4736b3285f3fee2a2817e056e",
+        "rev": "8f268d38a6682f74331204afe0850176754292bd",
         "type": "github"
       },
       "original": {
@@ -58,8 +58,6 @@
         "agent-plugins-nix": [
           "agent-plugins-nix"
         ],
-        "cli-plugins": "cli-plugins",
-        "crane": "crane",
         "flake-parts": [
           "flake-parts"
         ],
@@ -69,11 +67,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798485797,
-        "narHash": "sha256-hrF48LVSdFl4QP7Co+tfwDD2oC5zjmGngeZITz2bt8E=",
+        "lastModified": 1798648751,
+        "narHash": "sha256-VvlKgfejuUK8x670qEMgfDK1aVb2UDRZ7kKmITV78DI=",
         "owner": "nhooey",
         "repo": "agentelegraph",
-        "rev": "e9ee6b16f76a6425c9a8b6230666d9866c0d1a27",
+        "rev": "038370d9cb68f3b216442c4e21d35c0f699d0d0f",
         "type": "github"
       },
       "original": {
@@ -117,24 +115,24 @@
     "cli-plugins": {
       "inputs": {
         "flake-parts": [
-          "agentelegraph",
+          "git-worktree-manager",
           "flake-parts"
         ],
         "nixpkgs": [
-          "agentelegraph",
+          "git-worktree-manager",
           "nixpkgs"
         ],
         "systems": [
-          "agentelegraph",
+          "git-worktree-manager",
           "systems"
         ]
       },
       "locked": {
-        "lastModified": 1797626652,
-        "narHash": "sha256-Sivz2VTArwXKxPMZOwLSWyk9D4VuXJCguRMvGfqVRdM=",
+        "lastModified": 1798557971,
+        "narHash": "sha256-2kUXSHI/lYgwFVehrnV+KFdSsjus9cSBMxJy8Ry2hpk=",
         "owner": "nhooey",
         "repo": "cli-plugins",
-        "rev": "39f5b37e0c4533a5a97b4aad6ed7f86daff03742",
+        "rev": "e0ca2487d45c30916c28254be503b7a57f0ac506",
         "type": "github"
       },
       "original": {
@@ -150,7 +148,7 @@
         ],
         "agent-skills-nix": "agent-skills-nix",
         "crane": [
-          "agentelegraph",
+          "git-worktree-manager",
           "crane"
         ],
         "flake-parts": [
@@ -164,11 +162,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798627609,
-        "narHash": "sha256-bkQImWvFbFJHPslbZ88rvkkaS+xK7odBUCKnoHPH1DM=",
+        "lastModified": 1798651630,
+        "narHash": "sha256-aHMG43QPtGjrsJt4WsREKSdI3TxoVtjZ4olZ51Ng6XI=",
         "owner": "nhooey",
         "repo": "coding-agent-skills",
-        "rev": "fca0163b21358773a0bbfab7b2912b7d14c89688",
+        "rev": "6d48299d5f6c7f9d7bcb2d66528538a7f524dabd",
         "type": "github"
       },
       "original": {
@@ -193,21 +191,6 @@
       }
     },
     "crane_2": {
-      "locked": {
-        "lastModified": 1796168165,
-        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
-    "crane_3": {
       "locked": {
         "lastModified": 1794962885,
         "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
@@ -276,10 +259,10 @@
     "git-marshal": {
       "inputs": {
         "cli-plugins": [
-          "agentelegraph",
+          "git-worktree-manager",
           "cli-plugins"
         ],
-        "crane": "crane_2",
+        "crane": "crane",
         "flake-parts": [
           "flake-parts"
         ],
@@ -289,11 +272,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798560024,
-        "narHash": "sha256-ZAgUloNfbQJknEZxDViyxTyZPfJ7ipF/jPvZourXlqg=",
+        "lastModified": 1798648812,
+        "narHash": "sha256-XtjBTSlGxpgTf5ha1Z5oEDA9sbmH3I6ZKJZLBb0YRsc=",
         "owner": "nhooey",
         "repo": "git-marshal",
-        "rev": "dc6c9f8a0f099403ad923a4f19b1bf357a7c4070",
+        "rev": "a2f039494ad5f99a913b9010ceb788101910d322",
         "type": "github"
       },
       "original": {
@@ -326,11 +309,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798627776,
-        "narHash": "sha256-KpQnUmGcE2SDswDtlOmbbPg+2OYFHY1R4UGrsb4OL8g=",
+        "lastModified": 1798651635,
+        "narHash": "sha256-hY6vszHyeRLjNfAw6fXFPRHsct183wtlhWY7cmIZ0oQ=",
         "owner": "nhooey",
         "repo": "git-skills",
-        "rev": "96b0293b9f050590741647655e1f5bc856221c50",
+        "rev": "74c05f5476f83afd4b92f79e76406dfe3225c3f1",
         "type": "github"
       },
       "original": {
@@ -341,11 +324,8 @@
     },
     "git-worktree-manager": {
       "inputs": {
-        "cli-plugins": [
-          "agentelegraph",
-          "cli-plugins"
-        ],
-        "crane": "crane_3",
+        "cli-plugins": "cli-plugins",
+        "crane": "crane_2",
         "flake-parts": [
           "flake-parts"
         ],
@@ -355,11 +335,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798455591,
-        "narHash": "sha256-WXX+yWJAvloSB3vYqQVHdVh8D59Q0EVHO4M6WI5PgTA=",
+        "lastModified": 1798648817,
+        "narHash": "sha256-WEy3FxOCsqycr3LoV9gSSuFpgftDWiC8juA1DCStTt4=",
         "owner": "nhooey",
         "repo": "git-worktree-manager",
-        "rev": "f671aa6490377ebbb31702425e4f6638aedd816d",
+        "rev": "4bcd44d26e3388d171d86055523e1f71e9cdcc0e",
         "type": "github"
       },
       "original": {

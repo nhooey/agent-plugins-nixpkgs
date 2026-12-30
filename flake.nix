@@ -39,7 +39,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         agent-plugins-nix.follows = "agent-plugins-nix";
-        crane.follows = "agentelegraph/crane";
+        crane.follows = "git-worktree-manager/crane";
         agent-skills-nix.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
@@ -61,7 +61,7 @@
         git-marshal.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
-          cli-plugins.follows = "agentelegraph/cli-plugins";
+          cli-plugins.follows = "git-worktree-manager/cli-plugins";
         };
       };
     };
@@ -73,14 +73,12 @@
       inputs = {
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        cli-plugins.follows = "agentelegraph/cli-plugins";
       };
     };
     # Local Streamable HTTP MCP broker for peer-to-peer messaging across agent sessions,
     # exporting Claude Code, Antigravity, Codex, and OpenCode plugins via agent-plugins-nix.
-    # Keeps its own nixpkgs and crane pins (no nixpkgs.follows or crane.follows) so Crane's
-    # agentelegraph-deps derivation stays cache-aligned with upstream builds across independent
-    # nixpkgs bumps.
+    # Keeps its own nixpkgs pin (no nixpkgs.follows) so its Go build stays cache-aligned with
+    # upstream builds across independent nixpkgs bumps.
     agentelegraph = {
       url = "github:nhooey/agentelegraph";
       inputs = {
