@@ -88,6 +88,15 @@
         agent-plugins-nix.follows = "agent-plugins-nix";
       };
     };
+    document-skills = {
+      url = "github:nhooey/document-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        agent-skills-nix.follows = "coding-agent-skills/agent-skills-nix";
+      };
+    };
     # The agent tree status line and terminal-width mods, built in pkgs/ from
     # plugins/agentree-statusline/ and plugins/terminal-width/ with lib.mkClaudePlugin,
     # for the passthru the module reads.

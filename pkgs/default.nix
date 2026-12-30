@@ -126,6 +126,7 @@ in
     git-worktree-manager-hooks = inputs.git-worktree-manager.packages.${system}.hooks-plugin;
     git-worktree-manager-antigravity =
       inputs.git-worktree-manager.packages.${system}.antigravity-plugin;
+    document-skills-antigravity = inputs.document-skills.packages.${system}.antigravity-plugin;
 
     # Not a plugin: git-skills' folder for a global `core.hooksPath`, passed through so a
     # configuration that takes this flake can name it. Its `pre-push` refuses rewriting a

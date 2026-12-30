@@ -222,6 +222,37 @@
         "type": "github"
       }
     },
+    "document-skills": {
+      "inputs": {
+        "agent-skills-nix": [
+          "coding-agent-skills",
+          "agent-skills-nix"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "unicode-cldr": "unicode-cldr"
+      },
+      "locked": {
+        "lastModified": 1798649566,
+        "narHash": "sha256-mOlQcXGVxe+ANpGQyknX2gGgp+NqP1F4Cp727OYLSHs=",
+        "owner": "nhooey",
+        "repo": "document-skills",
+        "rev": "88a32407a90e7c55227aa7872149eddb81d5ab56",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "document-skills",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -424,6 +455,7 @@
         "agentree-statusline-src": "agentree-statusline-src",
         "claffeinate-src": "claffeinate-src",
         "coding-agent-skills": "coding-agent-skills",
+        "document-skills": "document-skills",
         "flake-parts": "flake-parts",
         "git-skills": "git-skills",
         "git-worktree-manager": "git-worktree-manager",
@@ -444,6 +476,23 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "unicode-cldr": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792609603,
+        "narHash": "sha256-dCB1uEV77Zxv1Jk4obMnTsdY84mBC4hFvXRuMjghTbw=",
+        "owner": "unicode-org",
+        "repo": "cldr",
+        "rev": "96e54b273d2da4ec6fbad350ba19ff23fa24a588",
+        "type": "github"
+      },
+      "original": {
+        "owner": "unicode-org",
+        "ref": "release-49",
+        "repo": "cldr",
         "type": "github"
       }
     }
