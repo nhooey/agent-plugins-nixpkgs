@@ -56,8 +56,8 @@ want=$(echo "$upstream" | grep -vx diagnosing-superpowers)
 got=$(ls "$SP_TRIMMED/skills")
 test "$want" = "$got" || fail "trimmed superpowers-antigravity skills differ: want [$want] got [$got]"
 
-# All four Antigravity plugins assemble cleanly into one mkAntigravityPluginDir
-for name in agentelegraph cc-safety-net git-worktree-manager superpowers; do
+# All five Antigravity plugins assemble cleanly into one mkAntigravityPluginDir
+for name in agentelegraph cc-safety-net coding-agent-skills git-worktree-manager superpowers; do
   test -d "$PLUGIN_DIR/$name" || fail "mkAntigravityPluginDir did not include $name"
 done
 

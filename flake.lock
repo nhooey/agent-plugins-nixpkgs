@@ -40,11 +40,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797675561,
-        "narHash": "sha256-EH+IejWrugfSS2nj9TVboIAKHtnqlWhMp9UpNz/6OBQ=",
+        "lastModified": 1798532692,
+        "narHash": "sha256-4flHONfcBcF4b5V300a6t8CfPECIjpCAyP453mqHQtM=",
         "owner": "nhooey",
         "repo": "agent-skills-nix",
-        "rev": "17e99cb21c7e50468bf11c2bfb02fd56fcbf5bd0",
+        "rev": "7bbf67216577ad1b1bff06c037c6d442c54d3e72",
         "type": "github"
       },
       "original": {
@@ -164,11 +164,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798371677,
-        "narHash": "sha256-zqjoPABs/WlCQVCf5EUCu8gEZUWz3OyZ9W3VlNntouM=",
+        "lastModified": 1798622935,
+        "narHash": "sha256-S+Dq7Ho8ajDdyWDplRM+ZjfwimSLUnosVBqG0H4V8Pc=",
         "owner": "nhooey",
         "repo": "coding-agent-skills",
-        "rev": "380ffabe3860880d5dd2edb7b9b1d75e8a641a77",
+        "rev": "2001fa2416da3e649ab21c24389b6f3c98954aaa",
         "type": "github"
       },
       "original": {
@@ -429,24 +429,7 @@
         "git-worktree-manager": "git-worktree-manager",
         "nix-devshell-cached-exports-src": "nix-devshell-cached-exports-src",
         "nixpkgs": "nixpkgs_4",
-        "shell-skills-src": "shell-skills-src",
         "systems": "systems"
-      }
-    },
-    "shell-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798446766,
-        "narHash": "sha256-CKWhsuzXg6VqrU++R47XPZKAzedYp7fVXriQwyUPkp4=",
-        "owner": "nhooey",
-        "repo": "shell-skills",
-        "rev": "9988886287d2996bf64cecd797e8203d86cecc28",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "repo": "shell-skills",
-        "type": "github"
       }
     },
     "systems": {

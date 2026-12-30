@@ -5,9 +5,9 @@
   # 1. VENDORED third-party plugins: upstream ships no Nix package, so pkgs/ builds them from
   #    sources pinned in npins/sources.json (kept out of flake.lock).
   # 2. FIRST-PARTY plugins: a repository that exports its plugin as a flake package of its own
-  #    is taken as an input and passed through: coding-agent-skills and git-skills as their
-  #    `hooks-plugin` packages, git-worktree-manager as its `hooks-plugin` and `antigravity-plugin`
-  #    packages, and agentelegraph as its multi-runtime plugin packages.
+  #    is taken as an input and passed through: git-skills as its `hooks-plugin` package,
+  #    coding-agent-skills and git-worktree-manager as their `hooks-plugin` and
+  #    `antigravity-plugin` packages, and agentelegraph as its multi-runtime plugin packages.
   #    agentree-statusline, claffeinate, terminal-width and nix-devshell-cached-exports are the
   #    exception: their flakes export no plugin package with the passthru the module reads, so
   #    pkgs/ builds them from `flake = false` *-src inputs.
@@ -105,14 +105,6 @@
       url = "github:nhooey/nix-devshell-cached-exports";
       flake = false;
     };
-
-    # CC Safety Net rulebooks published in shell-skills (safetyNetRulebooks below).
-    # Taken as a plain source on its default branch: only the rulebook files are read,
-    # not the repo's flake.
-    shell-skills-src = {
-      url = "github:nhooey/shell-skills";
-      flake = false;
-    };
   };
 
   outputs =
@@ -154,23 +146,14 @@
         lib = inputs.agent-plugins-nix.lib;
 
         # CC Safety Net rulebooks as attribute sets, for services.agent-plugins.ccSafetyNet.rulebooks.
-        # shell-hygiene-secrets is exported once the pinned shell-skills-src has it.
         safetyNetRulebooks =
           let
-            path = src: name: "${src}/rulebooks/${name}/rulebook.json";
-            rulebook = src: name: nixpkgs.lib.importJSON (path src name);
+            rulebook = src: name: nixpkgs.lib.importJSON "${src}/rulebooks/${name}/rulebook.json";
           in
           {
             git-avoid-sweeping-operations = rulebook inputs.git-skills "git-avoid-sweeping-operations";
             git-avoid-sweeping-operations-with-exclusions = rulebook inputs.git-skills "git-avoid-sweeping-operations-with-exclusions";
-            shell-hygiene = rulebook inputs.shell-skills-src "shell-hygiene";
-          }
-          //
-            nixpkgs.lib.optionalAttrs
-              (builtins.pathExists (path inputs.shell-skills-src "shell-hygiene-secrets"))
-              {
-                shell-hygiene-secrets = rulebook inputs.shell-skills-src "shell-hygiene-secrets";
-              };
+          };
 
         darwinModules = inputs.agent-plugins-nix.darwinModules;
         homeManagerModules = inputs.agent-plugins-nix.homeManagerModules;

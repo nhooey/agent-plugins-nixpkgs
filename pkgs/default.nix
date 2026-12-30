@@ -121,6 +121,7 @@ in
   in
   {
     coding-agent-skills-hooks = inputs.coding-agent-skills.packages.${system}.hooks-plugin;
+    coding-agent-skills-antigravity = inputs.coding-agent-skills.packages.${system}.antigravity-plugin;
     git-skills-hooks = inputs.git-skills.packages.${system}.hooks-plugin;
     git-worktree-manager-hooks = inputs.git-worktree-manager.packages.${system}.hooks-plugin;
     git-worktree-manager-antigravity =

@@ -21,6 +21,7 @@ let
     plugins = [
       p.agentelegraph-antigravity
       p.cc-safety-net-antigravity
+      p.coding-agent-skills-antigravity
       p.git-worktree-manager-antigravity
       p.superpowers-antigravity
     ];
