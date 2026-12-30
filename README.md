@@ -38,7 +38,7 @@ These come through so far: the three `*-hooks` plugins are hooks-only, and the o
 
 | Package                     | Plugin                                                                                                                                                                                                                                                                                                                  |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `coding-agent-skills-hooks` | The `hooks-plugin` package of [`coding-agent-skills`](https://github.com/nhooey/coding-agent-skills): `session-build-limits.sh` at SessionStart, the scratchpad guard before Bash, Write and Edit and at SubagentStart, the memory-write reminder, the plans check, and the browser check. |
+| `coding-agent-skills-hooks`, `coding-agent-skills-antigravity` | The `hooks-plugin` and `antigravity-plugin` packages of [`coding-agent-skills`](https://github.com/nhooey/coding-agent-skills): `session-build-limits.sh` at SessionStart, the scratchpad guard before Bash, Write and Edit and at SubagentStart, the memory-write reminder, the plans check, the browser check, and the Rust `command-guard` hook evaluating `command-guard.yaml` rules across Claude Code and Antigravity. |
 | `git-skills-hooks`          | The `hooks-plugin` package of [`git-skills`](https://github.com/nhooey/git-skills): `pull-request-sync-check.sh` after Bash, which flags an open pull request whose title or body has drifted from its commit.                                                                                                       |
 | `git-worktree-manager-hooks`, `git-worktree-manager-antigravity` | The `hooks-plugin` and `antigravity-plugin` packages of [`git-worktree-manager`](https://github.com/nhooey/git-worktree-manager): `SubagentStop` releases a finished subagent's worktree lock, `SessionStart` surfaces the last sweep's attention notice once a day per repository, and the Antigravity `PreToolUse` hook allows file tools targeting the active workspace's sibling `.worktrees` directory. |
 | `agentelegraph`, `agentelegraph-antigravity`, `agentelegraph-codex`, `agentelegraph-opencode` | The multi-runtime plugin packages of [`agentelegraph`](https://github.com/nhooey/agentelegraph): peer-to-peer MCP messaging across Claude Code, Antigravity, Codex and OpenCode sessions, with its `agentelegraph` skill and hooks pointing at the pinned binary. Enable the local broker daemon with `services.agentelegraph.enable = true` from `agentelegraph`'s Home Manager or nix-darwin module. |
@@ -130,16 +130,12 @@ Rulebooks published by first-party skill repositories are flake outputs under `s
 ccSafetyNet.rulebooks = [
   inputs.agent-plugins-nixpkgs.safetyNetRulebooks.git-avoid-sweeping-operations
   inputs.agent-plugins-nixpkgs.safetyNetRulebooks.git-avoid-sweeping-operations-with-exclusions
-  inputs.agent-plugins-nixpkgs.safetyNetRulebooks.shell-hygiene
-  inputs.agent-plugins-nixpkgs.safetyNetRulebooks.shell-hygiene-secrets
 ];
 ccSafetyNet.transparentWrappers = [ "nix" ];
 ```
 
 - `git-avoid-sweeping-operations` comes from [`git-skills`](https://github.com/nhooey/git-skills).
 - `git-avoid-sweeping-operations-with-exclusions` comes from `git-skills` too: it blocks a bare `git stash` and `git config --global` or `--system` writes, rules whose safe forms are carved out with `exclude_args`, so they sit in a rulebook of their own.
-- `shell-hygiene` comes from [`shell-skills`](https://github.com/nhooey/shell-skills): it blocks killing processes by pattern, `rsync --delete`, recursive `chmod` and `chown`, machine-wide installs, prunes, service and settings changes, common numeric `chmod` modes, and commands that print a secret, such as `op read` and `gh auth token`.
-- `shell-hygiene-secrets`, also from `shell-skills`, holds the secret rules that need a command path, such as `op item get --format json`, and is exported once the pinned `shell-skills-src` has it.
 
 With `"nix"` as a transparent wrapper, these rules also block their commands run through `nix develop --command` or `nix shell`; the checks run the rulebooks' fixtures that way.
 
@@ -244,5 +240,5 @@ Claude Code builder details:
 - `git-push-force-safely-hooks`: the passed-through global `core.hooksPath` package matches `git-skills`, keeps every hook executable, and forwards repository-local `pre-commit` and `commit-msg` hooks.
 - `mk-claude-plugin-include`: `include` copies only the paths it lists, skips those the plugin lacks, and still adds the hook-mode helper; without it, the whole source is copied.
 - `cc-safety-net-hook`: the hook, run the way Claude Code runs it, denies a rule from `safetyNetRulebooks.git-avoid-sweeping-operations`, one from `git-avoid-sweeping-operations-with-exclusions`, rules from rulebooks written in the check, and a built-in rule, each by name; denies `nix develop --command op item get X --format json` with `nix` as a transparent wrapper; and allows `git status` and `op item list --format json`.
-- `safety-net-rulebooks`: each rulebook in `safetyNetRulebooks`, `git-avoid-sweeping-operations`, `git-avoid-sweeping-operations-with-exclusions` and `shell-hygiene`, passes its own `tests` fixtures through the hook, with `nix` as a transparent wrapper: a `blocked` fixture is denied by its own rule, an `allowed` one isn't denied, and every rule has a `blocked` fixture.
+- `safety-net-rulebooks`: each rulebook in `safetyNetRulebooks`, `git-avoid-sweeping-operations` and `git-avoid-sweeping-operations-with-exclusions`, passes its own `tests` fixtures through the hook, with `nix` as a transparent wrapper: a `blocked` fixture is denied by its own rule, an `allowed` one isn't denied, and every rule has a `blocked` fixture.
 - `formatting`: fails if `nix fmt` (treefmt running `nixfmt` and `markdown-sentence-per-line`) would change a file.

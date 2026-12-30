@@ -86,9 +86,12 @@ let
     pkgs.callPackage "${self.inputs.nix-devshell-cached-exports-src}/pkgs/nix-devshell-cached-exports"
       { }
   );
-  gwmAntigravityDir = self.lib.mkAntigravityPluginDir pkgs {
-    name = "git-worktree-manager-check";
-    plugins = [ p.git-worktree-manager-antigravity ];
+  firstPartyAntigravityDir = self.lib.mkAntigravityPluginDir pkgs {
+    name = "first-party-antigravity-check";
+    plugins = [
+      p.coding-agent-skills-antigravity
+      p.git-worktree-manager-antigravity
+    ];
   };
   firstPartyMarket = self.lib.mkMarketplace pkgs {
     name = "first-party-check";
@@ -101,6 +104,9 @@ let
     ];
   };
 in
+assert lib.assertMsg
+  (p.coding-agent-skills-antigravity.antigravityPluginName == "coding-agent-skills")
+  "coding-agent-skills-antigravity antigravityPluginName mismatch: ${p.coding-agent-skills-antigravity.antigravityPluginName}";
 assert lib.assertMsg
   (p.git-worktree-manager-antigravity.antigravityPluginName == "git-worktree-manager")
   "git-worktree-manager-antigravity antigravityPluginName mismatch: ${p.git-worktree-manager-antigravity.antigravityPluginName}";
@@ -247,6 +253,21 @@ pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; }
     test -x "${firstPartyMarket}/$f" || fail "$f isn't executable in the marketplace"
   done
 
+  # coding-agent-skills Antigravity plugin
+  test -f ${p.coding-agent-skills-antigravity}/plugin.json \
+    || fail "coding-agent-skills-antigravity lacks plugin.json"
+  test -f ${p.coding-agent-skills-antigravity}/hooks.json \
+    || fail "coding-agent-skills-antigravity lacks hooks.json"
+  assert_json ${p.coding-agent-skills-antigravity}/plugin.json '.name == "coding-agent-skills"' \
+    "coding-agent-skills-antigravity manifest name"
+  assert_json ${p.coding-agent-skills-antigravity}/hooks.json 'type == "object" and (has("hooks") | not)' \
+    "coding-agent-skills-antigravity hooks.json uses named top-level hooks"
+  grep -q '/nix/store/.*-command-guard.*/bin/command-guard' \
+    ${p.coding-agent-skills-antigravity}/hooks.json \
+    || fail "coding-agent-skills-antigravity hooks.json does not reference a store command-guard binary"
+  test -d ${firstPartyAntigravityDir}/coding-agent-skills \
+    || fail "mkAntigravityPluginDir did not include coding-agent-skills"
+
   # git-worktree-manager Antigravity plugin
   test -f ${p.git-worktree-manager-antigravity}/plugin.json \
     || fail "git-worktree-manager-antigravity lacks plugin.json"
@@ -255,7 +276,7 @@ pkgs.runCommand "check-first-party-plugins" { nativeBuildInputs = [ pkgs.jq ]; }
   grep -q '/nix/store/.*-git-worktree-manager.*/bin/git-worktree-manager hook pre-tool-use' \
     ${p.git-worktree-manager-antigravity}/hooks.json \
     || fail "git-worktree-manager-antigravity hooks.json does not reference a store git-worktree-manager binary"
-  test -d ${gwmAntigravityDir}/git-worktree-manager \
+  test -d ${firstPartyAntigravityDir}/git-worktree-manager \
     || fail "mkAntigravityPluginDir did not include git-worktree-manager"
 
   touch $out
